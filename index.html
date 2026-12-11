@@ -2,1551 +2,1152 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Novena en memoria de María Maximina Rodríguez de Lozano</title>
-  <meta name="description" content="Novena interactiva en memoria de nuestra madre y abuela María Maximina Rodríguez de Lozano." />
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Tipografía cálida, de altísima legibilidad para lectura en familia -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            celestial: {
-              night: '#1B263B',
-              deep: '#111827',
-              gold: '#C59B27',
-              goldBright: '#D4AF37',
-              goldLight: '#E8C96B',
-              goldPale: '#FBF4E1',
-              cream: '#FAF6F0',
-              parchment: '#F3ECE0',
-              ink: '#1F2421',
-              muted: '#57534E'
-            }
-          },
-          fontFamily: {
-            display: ['"Playfair Display"', 'serif'],
-            serif: ['"Lora"', 'serif'],
-            cormorant: ['"Cormorant Garamond"', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Escala base generosa (20px en oraciones) ideal para lectura cómoda */
-      --font-multiplier: 1;
+      --bg-main: #fdf9f3;
+      --bg-card: #ffffff;
+      --bg-soft: #f6ede0;
+      --text-main: #2c221e;
+      --text-muted: #66564e;
+      --accent-gold: #b88330;
+      --accent-gold-light: #e5b869;
+      --accent-rose: #9e5a63;
+      --border-soft: #e8dccb;
+      --shadow-card: 0 10px 30px rgba(68, 46, 28, 0.08);
+      --font-scale: 1;
     }
 
-    html {
-      scroll-behavior: smooth;
-      background-color: #EAE3D5;
+    body.dark-mode {
+      --bg-main: #181311;
+      --bg-card: #241d1a;
+      --bg-soft: #2f2521;
+      --text-main: #f4ece4;
+      --text-muted: #c2b2a6;
+      --accent-gold: #e0aa52;
+      --accent-gold-light: #f5cd82;
+      --accent-rose: #d98a94;
+      --border-soft: #3d302b;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      color: #1F2421;
-      background: radial-gradient(circle at top center, #24334E 0%, #162033 42%, #EAE3D5 42.1%, #F5EFE4 100%);
-      min-height: 100vh;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.75;
+      font-size: calc(18px * var(--font-scale));
+      transition: background-color 0.35s ease, color 0.35s ease;
       overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Tipografía grande y clara para oraciones */
-    .prayer-text {
-      font-family: 'Lora', serif;
-      font-size: calc(1.22rem * var(--font-multiplier)); /* ~19.5px base */
-      line-height: 1.78;
-      color: #1F2421;
-      transition: font-size 0.2s ease;
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
     }
 
-    .prayer-response {
-      font-family: 'Lora', serif;
-      font-size: calc(1.22rem * var(--font-multiplier));
-      line-height: 1.72;
-      transition: font-size 0.2s ease;
-    }
-
-    .section-heading {
-      font-family: 'Playfair Display', serif;
-      font-size: calc(1.6rem * var(--font-multiplier));
-      line-height: 1.28;
-    }
-
-    /* Partículas celestiales flotantes */
-    #celestial-canvas {
+    /* Partículas flotantes de luz */
+    #particles {
       position: fixed;
       inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -20px;
+      background: radial-gradient(circle, rgba(245, 198, 105, 0.85) 0%, rgba(245, 198, 105, 0) 70%);
+      border-radius: 50%;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.8; }
+      80% { opacity: 0.6; }
+      100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Barra superior accesible */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(253, 249, 243, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    body.dark-mode .top-bar {
+      background: rgba(24, 19, 17, 0.92);
+    }
+
+    .top-bar-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ctrl-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 16px 80px;
+    }
+
+    /* Portada / Memorial */
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 26px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .cross-top {
+      font-size: 2.1rem;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .subtitle-top {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-rose);
+      margin-bottom: 8px;
+    }
+
+    .hero-name {
+      font-size: clamp(2.1rem, 5.2vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .verse {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto 6px;
+    }
+
+    .verse-ref {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+    }
+
+    /* Altar de la Velita Personal */
+    .candle-section {
+      background: linear-gradient(180deg, #271d18 0%, #19120f 100%);
+      color: #fdf6ec;
+      border-radius: 26px;
+      padding: 30px 20px;
+      text-align: center;
+      margin-bottom: 26px;
+      box-shadow: 0 16px 36px rgba(32, 20, 14, 0.28);
+      border: 1px solid rgba(229, 184, 105, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .candle-glow {
+      position: absolute;
+      top: 35%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(255, 196, 86, 0.32) 0%, rgba(255, 196, 86, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.75; }
+      50% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
+    }
+
+    .candle-title {
+      font-size: 1.65rem;
+      color: #f6d28b;
+      margin-bottom: 6px;
+    }
+
+    .candle-desc {
+      font-size: 0.95rem;
+      color: #dfd2c5;
+      max-width: 500px;
+      margin: 0 auto 20px;
+    }
+
+    /* Animación realista de la vela */
+    .candle-graphic {
+      position: relative;
+      width: 64px;
+      height: 125px;
+      margin: 12px auto 20px;
+    }
+
+    .flame-wrap {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 26px;
+      height: 44px;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .flame-wrap.unlit {
+      opacity: 0.22;
+      transform: translateX(-50%) scale(0.75);
+      filter: grayscale(1);
+    }
+
+    .flame {
       width: 100%;
       height: 100%;
-      pointer-events: none;
-      z-index: 40;
-    }
-
-    /* Animaciones de la Vela Virtual en Vaso de Vidrio */
-    @keyframes flickerRealistic {
-      0%, 100% {
-        transform: scale(1) rotate(-0.8deg);
-        opacity: 0.96;
-      }
-      25% {
-        transform: scale(1.04, 0.97) rotate(1.4deg);
-        opacity: 1;
-      }
-      50% {
-        transform: scale(0.97, 1.05) rotate(-1.2deg);
-        opacity: 0.92;
-      }
-      75% {
-        transform: scale(1.03, 0.99) rotate(0.9deg);
-        opacity: 0.99;
-      }
-    }
-
-    @keyframes haloBreath {
-      0%, 100% {
-        transform: scale(1);
-        opacity: 0.5;
-      }
-      50% {
-        transform: scale(1.25);
-        opacity: 0.85;
-      }
-    }
-
-    @keyframes softPulseBtn {
-      0%, 100% {
-        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.65);
-        transform: scale(1);
-      }
-      50% {
-        box-shadow: 0 0 0 12px rgba(212, 175, 55, 0);
-        transform: scale(1.02);
-      }
-    }
-
-    @keyframes risingBlessing {
-      0% {
-        opacity: 1;
-        transform: translateY(0) scale(0.9);
-      }
-      100% {
-        opacity: 0;
-        transform: translateY(-95px) scale(1.25);
-      }
-    }
-
-    .candle-flame-active {
+      background: radial-gradient(ellipse at bottom, #ffffff 10%, #ffdf73 45%, #ff8c1a 85%, transparent 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 22px #ffae34, 0 0 45px #ff7b00;
+      animation: flicker 1.6s infinite alternate ease-in-out;
       transform-origin: bottom center;
-      animation: flickerRealistic 2.6s infinite ease-in-out;
     }
 
-    .candle-halo-active {
-      animation: haloBreath 3.4s infinite ease-in-out;
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-1.5deg); }
+      35% { transform: scale(1.04, 0.96) rotate(1.5deg); }
+      70% { transform: scale(0.97, 1.04) rotate(-1deg); }
+      100% { transform: scale(1.02) rotate(1deg); }
     }
 
-    .btn-pulse-gold {
-      animation: softPulseBtn 2.5s infinite ease-in-out;
+    .wick {
+      position: absolute;
+      top: 39px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 10px;
+      background: #3b2a22;
+      border-radius: 2px;
     }
 
-    .blessing-float {
-      animation: risingBlessing 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .wax {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 76px;
+      background: linear-gradient(90deg, #e7dac6 0%, #fffaf0 40%, #d8c7ae 100%);
+      border-radius: 8px 8px 12px 12px;
+      box-shadow: inset 0 6px 10px rgba(255, 210, 125, 0.45);
     }
 
-    /* Transiciones suaves de pantallas */
-    .view-transition {
-      animation: pageAppear 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .counter-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(246, 210, 139, 0.28);
+      border-radius: 18px;
+      padding: 14px 22px;
+      display: inline-block;
+      margin-bottom: 18px;
     }
 
-    @keyframes pageAppear {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
+    .counter-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #ffd57e;
+      display: block;
+    }
+
+    .counter-label {
+      font-size: 0.85rem;
+      color: #e8dccf;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .btn-candle {
+      display: block;
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f3c46b 0%, #c88a2e 100%);
+      color: #24170c;
+      box-shadow: 0 8px 22px rgba(227, 169, 73, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-candle:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(227, 169, 73, 0.55);
+    }
+
+    .btn-candle:disabled {
+      background: rgba(255, 255, 255, 0.14);
+      color: #f6d28b;
+      box-shadow: none;
+      cursor: default;
+    }
+
+    .cooldown-text {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #f5cd82;
+    }
+
+    /* Selector de Días */
+    .nav-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+
+    .nav-heading {
+      text-align: center;
+      font-size: 1.45rem;
+      color: var(--accent-gold);
+      margin-bottom: 14px;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .days-grid {
+        grid-template-columns: repeat(5, 1fr);
       }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
     }
 
-    .stagger-card {
-      opacity: 0;
-      transform: translateY(10px);
-      animation: pageAppear 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .day-btn {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 12px 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
     }
 
-    /* Botones táctiles cómodos */
-    .btn-tactile {
-      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    .day-btn span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
-    .btn-tactile:active {
-      transform: scale(0.97);
+
+    .day-btn.active {
+      background: var(--accent-gold);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(184, 131, 48, 0.3);
+    }
+
+    .day-btn.active span {
+      color: #fff6e5;
+    }
+
+    /* Guía rápida de pasos del rezo */
+    .steps-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+    }
+
+    .step-pill {
+      white-space: nowrap;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .step-pill:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    /* Tarjetas de lectura */
+    .prayer-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+      animation: fadeIn 0.45s ease;
+      scroll-margin-top: 72px;
+    }
+
+    .badge-step {
+      display: inline-block;
+      background: var(--bg-soft);
+      color: var(--accent-rose);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      color: var(--accent-gold);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 10px;
+    }
+
+    .sub-title {
+      font-size: 1.35rem;
+      color: var(--accent-rose);
+      margin: 22px 0 8px;
+    }
+
+    p { margin-bottom: 14px; }
+
+    .response {
+      background: var(--bg-soft);
+      border-left: 4px solid var(--accent-gold);
+      padding: 10px 14px;
+      border-radius: 0 12px 12px 0;
+      font-weight: 600;
+      margin: 10px 0 16px;
+    }
+
+    .salmo-box {
+      background: var(--bg-soft);
+      padding: 18px;
+      border-radius: 16px;
+      margin: 14px 0;
+    }
+
+    .proposito-box {
+      background: linear-gradient(135deg, rgba(184, 131, 48, 0.12), rgba(158, 90, 99, 0.1));
+      border: 1px solid var(--accent-gold-light);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-top: 18px;
+    }
+
+    .litany-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .litany-resp {
+      color: var(--accent-gold);
+      font-weight: 700;
+      font-style: italic;
+      white-space: nowrap;
+      font-size: 0.92em;
+    }
+
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .nav-arrow-btn {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent-gold);
+      color: var(--accent-gold);
+      padding: 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .nav-arrow-btn.primary {
+      background: var(--accent-gold);
+      color: #fff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+<body>
 
-  <!-- Lienzo de partículas doradas celestiales -->
-  <canvas id="celestial-canvas"></canvas>
+  <div id="particles"></div>
 
-  <!-- Contenedor principal Mobile-First -->
-  <div class="relative z-10 mx-auto max-w-lg min-h-screen bg-[#FAF6F0] shadow-[0_0_55px_rgba(17,24,39,0.28)] flex flex-col">
-
-    <!-- ===================================================================== -->
-    <!-- BARRA SUPERIOR FIJA: SÚPER CLARA Y ACCESIBLE                          -->
-    <!-- ===================================================================== -->
-    <header class="sticky top-0 z-30 bg-[#1B263B] text-white border-b-2 border-[#C59B27]/40 px-3.5 py-2.5 shadow-md">
-      <div class="flex items-center justify-between gap-2">
-        <!-- Botón Inicio -->
-        <button onclick="goToCover()" class="btn-tactile flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/15 px-3 py-1.5 rounded-xl text-left focus:outline-none">
-          <span class="text-[#E8C96B] text-base font-bold">✝</span>
-          <span class="text-xs sm:text-sm font-bold text-white tracking-wide">Inicio</span>
-        </button>
-
-        <!-- Selector Explícito de Tamaño de Letra -->
-        <div class="flex items-center gap-1.5 bg-[#121A29] p-1 rounded-xl border border-[#C59B27]/35" role="group" aria-label="Tamaño de letra">
-          <span class="text-[11px] text-amber-200/90 font-semibold pl-1.5 pr-0.5 hidden xs:inline">Letra:</span>
-          <button onclick="setFontSize(1.0, 'Normal')" id="font-btn-normal" class="px-2.5 py-1 rounded-lg text-xs font-bold transition">
-            Normal
-          </button>
-          <button onclick="setFontSize(1.18, 'Grande')" id="font-btn-grande" class="px-2.5 py-1 rounded-lg text-xs font-bold transition">
-            Grande
-          </button>
-          <button onclick="setFontSize(1.36, 'Extra')" id="font-btn-extra" class="px-2.5 py-1 rounded-lg text-xs font-bold transition">
-            Extra
-          </button>
-        </div>
-      </div>
-
-      <!-- Barra de progreso visible únicamente durante el rezo -->
-      <div id="prayer-progress-container" class="hidden mt-2.5 pt-2 border-t border-white/15">
-        <div class="flex items-center justify-between text-xs text-amber-100 mb-1.5">
-          <span id="progress-step-label" class="font-bold">Paso 1 de 5: Oraciones iniciales</span>
-          <span id="progress-day-badge" class="bg-[#C59B27] text-[#1B263B] px-2.5 py-0.5 rounded-full text-xs font-extrabold">Día 1</span>
-        </div>
-        <div class="w-full h-2 bg-white/15 rounded-full overflow-hidden">
-          <div id="prayer-progress-bar" class="h-full bg-gradient-to-r from-[#C59B27] via-[#E8C96B] to-amber-200 rounded-full transition-all duration-500" style="width: 20%;"></div>
-        </div>
-      </div>
-    </header>
-
-    <!-- Mensaje flotante reconfortante (Toast) -->
-    <div id="celestial-toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4 w-[92%] max-w-md">
-      <div class="bg-[#1B263B]/95 backdrop-blur-md text-white px-4 py-3.5 rounded-2xl shadow-2xl border-2 border-[#E8C96B] flex items-center gap-3">
-        <span class="text-2xl shrink-0">🕯️</span>
-        <p id="celestial-toast-msg" class="text-sm sm:text-base font-semibold leading-snug text-amber-50"></p>
-      </div>
+  <!-- Barra superior con tamaño de letra y modo lectura -->
+  <header class="top-bar">
+    <div class="top-bar-title">✝ Novena Familiar</div>
+    <div class="controls">
+      <button class="ctrl-btn" onclick="changeFont(-0.1)" title="Reducir letra">A-</button>
+      <button class="ctrl-btn" onclick="changeFont(0.1)" title="Agrandar letra">A+</button>
+      <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()">🌙 Modo Noche</button>
     </div>
+  </header>
 
-    <!-- ===================================================================== -->
-    <!-- PANTALLA 1: PORTADA Y VELÓN DE 24 HORAS                               -->
-    <!-- ===================================================================== -->
-    <main id="view-cover" class="flex-1 flex flex-col view-transition">
-      
-      <!-- Encabezado Conmemorativo Azul Noche -->
-      <section class="relative bg-gradient-to-b from-[#1B263B] via-[#22304A] to-[#2A3B5C] text-white px-5 pt-7 pb-9 text-center overflow-hidden rounded-b-[2.25rem] shadow-xl">
-        <div class="absolute top-4 left-1/2 -translate-x-1/2 w-72 h-72 bg-[#D4AF37]/15 rounded-full blur-3xl pointer-events-none"></div>
+  <main class="container">
 
-        <!-- Cruz Dorada -->
-        <div class="inline-flex items-center justify-center mb-3">
-          <svg class="w-11 h-12 text-[#E8C96B] drop-shadow-[0_0_12px_rgba(232,201,107,0.6)]" viewBox="0 0 48 56" fill="none">
-            <path d="M24 3V53M10 18H38" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
-          </svg>
+    <!-- Portada en memoria -->
+    <section class="hero-card">
+      <div class="cross-top">✝</div>
+      <div class="subtitle-top">Novena por el eterno descanso de</div>
+      <h1 class="hero-name">María Maximina<br>Rodríguez de Lozano</h1>
+      <p class="verse">«Yo soy la resurrección y la vida»</p>
+      <div class="verse-ref">Juan 11, 25 • Con el amor de sus hijos y su familia</div>
+    </section>
+
+    <!-- Velita con contador personal cada 24 horas -->
+    <section class="candle-section">
+      <div class="candle-glow"></div>
+      <h2 class="candle-title serif">Enciende una luz por su alma</h2>
+      <p class="candle-desc">Este es tu contador personal de velitas encendidas en este dispositivo. Puedes encender una nueva velita cada 24 horas.</p>
+
+      <div class="candle-graphic">
+        <div class="flame-wrap" id="flameWrap">
+          <div class="flame"></div>
         </div>
-
-        <p class="text-xs uppercase tracking-[0.25em] text-[#E8C96B] font-bold mb-1">NOVENA</p>
-        <p class="font-cormorant italic text-lg text-amber-100/95 mb-1.5">por el eterno descanso de</p>
-        
-        <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight mb-4">
-          María Maximina<br/>
-          <span class="text-[#F5DC8E]">Rodríguez de Lozano</span>
-        </h1>
-
-        <!-- Cita Bíblica -->
-        <div class="max-w-sm mx-auto my-3 py-3 px-4 rounded-2xl bg-white/10 border border-[#E8C96B]/35">
-          <p class="font-cormorant italic text-xl text-amber-50 leading-snug">
-            «Yo soy la resurrección y la vida»
-          </p>
-          <p class="text-xs uppercase tracking-widest text-[#E8C96B] mt-1 font-bold">Juan 11, 25</p>
-        </div>
-
-        <p class="text-sm text-amber-100/90 font-medium mt-2">
-          Con el amor de sus hijos y su familia
-        </p>
-
-        <!-- =============================================================== -->
-        <!-- SECCIÓN INTERACTIVA: VELÓN CONMEMORATIVO (1 VEZ CADA 24 HORAS)  -->
-        <!-- =============================================================== -->
-        <div id="candle-widget-card" class="mt-6 pt-5 border-t border-white/15 flex flex-col items-center relative">
-          
-          <!-- Contenedor para animación de luz ascendente al encender -->
-          <div id="blessing-animation-layer" class="absolute inset-0 flex items-center justify-center pointer-events-none z-20"></div>
-
-          <!-- Ilustración SVG de Velón Conmemorativo en Vaso de Vidrio -->
-          <div class="relative flex flex-col items-center justify-center mb-3">
-            <!-- Halo dorado (solo visible cuando está encendida) -->
-            <div id="candle-halo" class="hidden candle-halo-active absolute -top-5 w-32 h-32 rounded-full bg-amber-400/40 blur-2xl pointer-events-none"></div>
-
-            <svg class="w-24 h-32 relative z-10" viewBox="0 0 96 128" fill="none">
-              <defs>
-                <!-- Gradiente llama -->
-                <radialGradient id="glassFlameOuter" cx="0.5" cy="0.68" r="0.55">
-                  <stop offset="0%" stop-color="#FFFBEB"/>
-                  <stop offset="50%" stop-color="#FBBF24"/>
-                  <stop offset="100%" stop-color="#D97706" stop-opacity="0.9"/>
-                </radialGradient>
-                <!-- Gradiente cera iluminada -->
-                <linearGradient id="waxLit" x1="26" y1="54" x2="70" y2="116" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#FFFDF7"/>
-                  <stop offset="45%" stop-color="#FDE68A"/>
-                  <stop offset="100%" stop-color="#D97706" stop-opacity="0.55"/>
-                </linearGradient>
-                <!-- Gradiente cera apagada -->
-                <linearGradient id="waxUnlit" x1="26" y1="54" x2="70" y2="116" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#F8FAFC"/>
-                  <stop offset="100%" stop-color="#CBD5E1"/>
-                </linearGradient>
-              </defs>
-
-              <!-- LLAMA VIVA (visible cuando está encendida) -->
-              <g id="svg-flame-group" class="hidden">
-                <path class="candle-flame-active" d="M48 10C48 10 61 28 61 39C61 46.2 55.2 52 48 52C40.8 52 35 46.2 35 39C35 28 48 10 48 10Z" fill="url(#glassFlameOuter)"/>
-                <path class="candle-flame-active" d="M48 22C48 22 54.5 32.5 54.5 39.5C54.5 43.2 51.6 46.5 48 46.5C44.4 46.5 41.5 43.2 41.5 39.5C41.5 32.5 48 22 48 22Z" fill="#FFFFFF"/>
-              </g>
-
-              <!-- HUMITO SUAVE (visible cuando está apagada) -->
-              <g id="svg-unlit-wick">
-                <path d="M48 47V55" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
-                <circle cx="48" cy="46" r="2" fill="#94A3B8"/>
-              </g>
-
-              <!-- VASO DE VIDRIO EXTERIOR -->
-              <rect x="22" y="48" width="52" height="72" rx="8" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
-              
-              <!-- CERA INTERIOR DEL VELÓN -->
-              <rect id="svg-candle-wax" x="26" y="56" width="44" height="60" rx="5" fill="url(#waxUnlit)"/>
-
-              <!-- CRUZ DORADA DECORATIVA EN EL VASO -->
-              <path d="M48 70V98M39 79H57" stroke="#C59B27" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
-
-              <!-- REFLEJO DE CRISTAL -->
-              <path d="M27 53V113" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round"/>
-
-              <!-- BASE DORADA DEL VELÓN -->
-              <rect x="18" y="120" width="60" height="5" rx="2.5" fill="#D4AF37"/>
-            </svg>
-          </div>
-
-          <!-- ESTADO A: BOTÓN GRANDE PARA ENCENDER VELITA (Cuando han pasado 24h) -->
-          <div id="candle-state-unlit" class="w-full max-w-sm">
-            <button onclick="igniteDailyCandle()" class="btn-tactile btn-pulse-gold w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-[#D4AF37] via-[#E8C96B] to-[#D4AF37] text-[#1B263B] font-extrabold text-base sm:text-lg shadow-xl border-2 border-white/60 flex items-center justify-center gap-2.5">
-              <span class="text-2xl">🕯️</span>
-              <span>Toca aquí para encender una velita por la abuela</span>
-            </button>
-            <p class="text-xs text-amber-100/85 mt-2.5">
-              Puedes encender una velita cada 24 horas en su memoria
-            </p>
-          </div>
-
-          <!-- ESTADO B: VELITA ENCENDIDA POR 24 HORAS -->
-          <div id="candle-state-lit" class="hidden w-full max-w-sm bg-white/10 border border-[#E8C96B]/50 rounded-2xl p-4 text-center">
-            <p class="text-base sm:text-lg font-bold text-[#F5DC8E] mb-1">
-              ✨ Tu velita está encendida hoy por María Maximina
-            </p>
-            <p id="candle-countdown-text" class="text-xs sm:text-sm text-amber-100 font-medium">
-              Encendida • Podrás encender otra en 23h 59m
-            </p>
-          </div>
-
-          <!-- Contador simbólico total en este celular -->
-          <div class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-black/25 border border-white/10">
-            <span class="text-xs text-amber-200 font-semibold" id="total-candles-label">
-              Has encendido 0 velitas en su memoria
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Cita de Proverbios -->
-      <div class="px-4 pt-6 pb-2">
-        <div class="bg-white rounded-2xl p-4 text-center border border-[#E2D8C3] shadow-sm">
-          <p class="font-cormorant italic text-xl sm:text-2xl text-[#1B263B] font-bold">
-            «Sus hijos se levantan y la llaman dichosa»
-          </p>
-          <p class="text-xs text-[#9E7B1C] font-extrabold tracking-wider uppercase mt-1">Proverbios 31, 28</p>
-        </div>
+        <div class="wick"></div>
+        <div class="wax"></div>
       </div>
 
-      <!-- ================================================================= -->
-      <!-- GUÍA VISUAL CLARA: ELEGIR EL DÍA DE LA NOVENA                     -->
-      <!-- ================================================================= -->
-      <section class="px-4 py-5 flex-1">
-        <div class="mb-4 text-center sm:text-left">
-          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-[#9E7B1C] bg-[#FBF4E1] px-3 py-1 rounded-full border border-[#E8C96B]/50 mb-1.5">
-            Paso 1: Selecciona el día
-          </span>
-          <h2 class="font-display text-2xl font-bold text-[#1B263B]">
-            Elige el día que vamos a rezar hoy:
-          </h2>
-          <p class="text-sm text-[#57534E] mt-1">
-            Toca el recuadro del día correspondiente para comenzar paso a paso.
-          </p>
-        </div>
-
-        <!-- 9 Botones Grandes y Numerados -->
-        <div id="days-grid" class="space-y-3">
-          <!-- Renderizado por JavaScript -->
-        </div>
-      </section>
-
-      <!-- Pie de Portada -->
-      <footer class="px-5 py-7 text-center bg-[#F3ECE0] border-t border-[#E2D8C3] mt-4">
-        <p class="font-cormorant italic text-xl text-[#1B263B] font-semibold">
-          «Dichosos los muertos que mueren en el Señor.»
-        </p>
-        <p class="text-xs text-[#9E7B1C] font-extrabold uppercase tracking-wider mt-1">Apocalipsis 14, 13</p>
-        <p class="text-sm text-[#57534E] font-medium mt-2">María Maximina, vivirás siempre en nuestro corazón.</p>
-      </footer>
-    </main>
-
-    <!-- ===================================================================== -->
-    <!-- PANTALLA 2: LIBRITO DE REZO GUIADO PASO A PASO (PASOS 1 AL 5)         -->
-    <!-- ===================================================================== -->
-    <main id="view-prayer" class="hidden flex-1 flex-col pb-28">
-      
-      <!-- Indicador Visual de Pasos (Como pestañas de un librito) -->
-      <div class="bg-[#F3ECE0] border-b border-[#DFD4BE] px-3 py-2.5">
-        <div class="flex items-center justify-between gap-1 text-center">
-          <button onclick="goToStep(1)" id="step-pill-1" class="flex-1 py-2 px-1 rounded-xl text-xs font-bold transition">1. Inicio</button>
-          <button onclick="goToStep(2)" id="step-pill-2" class="flex-1 py-2 px-1 rounded-xl text-xs font-bold transition">2. Día <span id="pill-day-num">1</span></button>
-          <button onclick="goToStep(3)" id="step-pill-3" class="flex-1 py-2 px-1 rounded-xl text-xs font-bold transition">3. Finales</button>
-          <button onclick="goToStep(4)" id="step-pill-4" class="flex-1 py-2 px-1 rounded-xl text-xs font-bold transition">4. Gozos</button>
-          <button onclick="goToStep(5)" id="step-pill-5" class="flex-1 py-2 px-1 rounded-xl text-xs font-bold transition">5. Letanías</button>
-        </div>
+      <div class="counter-box">
+        <span class="counter-number" id="candleCount">0</span>
+        <span class="counter-label">contador personal • velitas encendidas por ti</span>
       </div>
 
-      <!-- Contenido del Paso Actual -->
-      <div id="prayer-step-content" class="px-4 pt-5 pb-6 flex-1">
-        <!-- Renderizado dinámicamente -->
+      <button class="btn-candle" id="lightBtn" onclick="lightCandle()">
+        🕯️ Encender una velita por ella
+      </button>
+      <div class="cooldown-text" id="cooldownMsg"></div>
+    </section>
+
+    <!-- Selector de los 9 días -->
+    <section class="nav-card">
+      <h2 class="nav-heading serif">Selecciona el día de la Novena</h2>
+      <div class="days-grid" id="daysGrid"></div>
+    </section>
+
+    <!-- Atajos de lectura -->
+    <nav class="steps-bar">
+      <a href="#paso-inicial" class="step-pill">1. Oraciones iniciales</a>
+      <a href="#paso-dia" class="step-pill">2. Lectura y Salmo del día</a>
+      <a href="#paso-final" class="step-pill">3. Oraciones finales</a>
+      <a href="#paso-gozos" class="step-pill">4. Gozos</a>
+      <a href="#paso-letanias" class="step-pill">5. Letanías y Salve</a>
+    </nav>
+
+    <!-- PASO 1: ORACIONES PARA TODOS LOS DÍAS -->
+    <article class="prayer-card" id="paso-inicial">
+      <span class="badge-step">Paso 1 • Todos los días</span>
+      <h2 class="section-title serif">Oraciones Iniciales</h2>
+
+      <h3 class="sub-title serif">Señal de la cruz</h3>
+      <p>Por la señal de la santa cruz, de nuestros enemigos líbranos, Señor, Dios nuestro. En el nombre del Padre, y del Hijo, y del Espíritu Santo. <strong>Amén.</strong></p>
+
+      <h3 class="sub-title serif">Acto de contrición</h3>
+      <p>Señor mío Jesucristo, Dios y Hombre verdadero, Creador, Padre y Redentor mío; por ser vos quien sois, bondad infinita, y porque os amo sobre todas las cosas, me pesa de todo corazón haberos ofendido. También me pesa porque podéis castigarme con las penas del infierno. Ayudado de vuestra divina gracia, propongo firmemente nunca más pecar, confesarme y cumplir la penitencia que me fuere impuesta. <strong>Amén.</strong></p>
+
+      <h3 class="sub-title serif">Oración inicial</h3>
+      <p>Padre bueno, Dios de la vida y de todo consuelo: aquí estamos reunidos como familia, con el corazón herido por la partida de <strong>María Maximina</strong>, nuestra querida madre y abuela. Venimos a ti porque sabemos que de tus manos salió y a tus manos ha vuelto.</p>
+      <p>Te damos gracias por su fe fiel, por su amabilidad y su sinceridad. Te damos gracias por su vida, por sus desvelos, por el pan que repartió, por las veces que rezó por nosotros cuando no lo sabíamos, por cada abrazo y cada consejo que hoy guardamos como un tesoro.</p>
+      <p>Mira con misericordia a tu hija. Perdona las faltas que por la fragilidad humana haya cometido, purifícala con tu amor y recíbela en la alegría de tus santos. Y a nosotros danos fe para esperar, fortaleza para seguir y amor para permanecer unidos. Por Jesucristo nuestro Señor. <strong>Amén.</strong></p>
+    </article>
+
+    <!-- PASO 2: CONTENIDO DINÁMICO DEL DÍA SELECCIONADO -->
+    <article class="prayer-card" id="paso-dia">
+      <span class="badge-step" id="dayBadge">Paso 2 • Primer Día</span>
+      <h2 class="section-title serif" id="dayTitle">La fe que vence a la muerte</h2>
+
+      <h3 class="sub-title serif" id="readingRef">Lectura: Juan 11, 21-27</h3>
+      <div id="readingText"></div>
+      <div class="response">Palabra de Dios. — Te alabamos, Señor.</div>
+
+      <h3 class="sub-title serif" id="psalmTitle">Salmo 23 (22)</h3>
+      <div class="salmo-box" id="psalmText"></div>
+
+      <h3 class="sub-title serif">Meditación</h3>
+      <div id="meditationText"></div>
+
+      <h3 class="sub-title serif">Oración del día</h3>
+      <p id="dayPrayer"></p>
+
+      <h3 class="sub-title serif">Peticiones</h3>
+      <p>Por María Maximina, para que goce de la luz de tu rostro.<br><strong>Respuesta: Escúchanos, Señor.</strong></p>
+      <p>Por sus hijos, para que encuentren en ti fortaleza y paz.<br><strong>Respuesta: Escúchanos, Señor.</strong></p>
+      <p>Por sus nietos y toda su descendencia, para que conserven la fe que recibieron.<br><strong>Respuesta: Escúchanos, Señor.</strong></p>
+      <p>Por todos los difuntos de nuestra familia y las almas más necesitadas del purgatorio.<br><strong>Respuesta: Escúchanos, Señor.</strong></p>
+
+      <div class="proposito-box">
+        <strong>✨ Propósito del día:</strong>
+        <p id="dayPurpose" style="margin-bottom:0; margin-top:4px;"></p>
       </div>
+    </article>
 
-      <!-- ================================================================= -->
-      <!-- BOTONES GIGANTES EN LA PARTE INFERIOR (SIN PERDERSE)              -->
-      <!-- ================================================================= -->
-      <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg z-30 bg-[#FAF6F0]/95 backdrop-blur-md border-t-2 border-[#D4AF37]/40 px-4 py-3 shadow-[0_-8px_25px_rgba(0,0,0,0.08)]">
-        <div class="flex items-center justify-between gap-3">
-          <button onclick="prevStep()" class="btn-tactile flex-1 py-3.5 px-3 rounded-2xl bg-white border-2 border-[#CFC3AB] text-[#1B263B] font-extrabold text-sm sm:text-base hover:bg-[#F3ECE0] flex items-center justify-center gap-1.5 shadow-sm">
-            <span>⬅️</span>
-            <span id="btn-prev-label">Volver al Inicio</span>
-          </button>
-          <button onclick="nextStep()" class="btn-tactile flex-[1.25] py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#1B263B] to-[#2B3D5E] text-white font-extrabold text-sm sm:text-base shadow-lg border border-[#E8C96B]/40 flex items-center justify-center gap-1.5">
-            <span id="btn-next-label">Siguiente paso</span>
-            <span>➡️</span>
-          </button>
-        </div>
+    <!-- PASO 3: ORACIONES FINALES -->
+    <article class="prayer-card" id="paso-final">
+      <span class="badge-step">Paso 3 • Todos los días</span>
+      <h2 class="section-title serif">Oraciones Finales</h2>
+
+      <h3 class="sub-title serif">Padre Nuestro</h3>
+      <p>Padre nuestro, que estás en el cielo, santificado sea tu nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo.</p>
+      <div class="response">Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.</div>
+
+      <h3 class="sub-title serif">Ave María (tres veces)</h3>
+      <p>Dios te salve, María, llena eres de gracia; el Señor es contigo; bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.</p>
+      <div class="response">Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén. (3 veces)</div>
+
+      <h3 class="sub-title serif">Gloria</h3>
+      <p>Gloria al Padre, y al Hijo, y al Espíritu Santo.</p>
+      <div class="response">Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.</div>
+
+      <h3 class="sub-title serif">Por el eterno descanso</h3>
+      <p>— Dale, Señor, el descanso eterno.<br><strong>Respuesta: Y brille para ella la luz perpetua. (3 veces)</strong></p>
+      <p>— Que descanse en paz. <strong>Amén.</strong></p>
+      <p>— Que su alma, y las almas de todos los fieles difuntos, por la misericordia de Dios, descansen en paz. <strong>Amén.</strong></p>
+    </article>
+
+    <!-- PASO 4: GOZOS -->
+    <article class="prayer-card" id="paso-gozos">
+      <span class="badge-step">Paso 4 • Todos los días</span>
+      <h2 class="section-title serif">Gozos por nuestra madre</h2>
+      <div class="response">Respuesta: Recíbela, buen Señor, en los brazos de tu amor.</div>
+
+      <p>Tú que eres vida y camino,<br>sendero de eternidad,<br>llévala por tu bondad<br>a su feliz destino.<br><em>— Recíbela, buen Señor, en los brazos de tu amor.</em></p>
+
+      <p>Por las noches de desvelo<br>que por sus hijos pasó,<br>por el amor que sembró,<br>dale descanso en el cielo.<br><em>— Recíbela, buen Señor, en los brazos de tu amor.</em></p>
+
+      <p>Por su fe firme y sencilla,<br>su trato amable y sincero,<br>llévala, Pastor bueno,<br>donde tu luz siempre brilla.<br><em>— Recíbela, buen Señor, en los brazos de tu amor.</em></p>
+
+      <p>Si algo debe todavía,<br>que tu sangre redentora<br>la purifique en esta hora<br>y la llene de alegría.<br><em>— Recíbela, buen Señor, en los brazos de tu amor.</em></p>
+
+      <p>Y a nosotros, que lloramos,<br>danos fe, unión y consuelo,<br>hasta que juntos al cielo<br>contigo, Señor, vayamos.<br><em>— Recíbela, buen Señor, en los brazos de tu amor.</em></p>
+    </article>
+
+    <!-- PASO 5: LETANÍAS Y ORACIÓN FINAL -->
+    <article class="prayer-card" id="paso-letanias">
+      <span class="badge-step">Paso 5 • Cierre</span>
+      <h2 class="section-title serif">Letanías de la Santísima Virgen</h2>
+
+      <div id="litaniesContainer"></div>
+
+      <h3 class="sub-title serif" style="margin-top:28px;">La Salve</h3>
+      <p>Dios te salve, Reina y Madre de misericordia, vida, dulzura y esperanza nuestra; Dios te salve. A ti llamamos los desterrados hijos de Eva; a ti suspiramos, gimiendo y llorando en este valle de lágrimas. Ea, pues, Señora, abogada nuestra, vuelve a nosotros esos tus ojos misericordiosos; y después de este destierro, muéstranos a Jesús, fruto bendito de tu vientre. ¡Oh clementísima, oh piadosa, oh dulce Virgen María!</p>
+      <p>— Ruega por nosotros, Santa Madre de Dios.<br><strong>Respuesta: Para que seamos dignos de alcanzar las promesas de nuestro Señor Jesucristo. Amén.</strong></p>
+
+      <h3 class="sub-title serif">Oración final</h3>
+      <p>Señor Dios, te damos gracias por habernos reunido en tu nombre. En tus manos dejamos a <strong>María Maximina Rodríguez de Lozano</strong>. Tú conoces su historia entera, sus alegrías y sus sufrimientos. Mírala con ojos de Padre y concédele la paz que el mundo no puede dar.</p>
+      <p>Bendice a sus hijos: sostenlos cuando la ausencia pese, cuando lleguen las fechas que ella llenaba y cuando busquen su voz. Bendice a sus nietos y a toda su familia, y haz que su recuerdo nos acerque más a ti.</p>
+      <p>San José, patrono de la buena muerte, ruega por ella. San Miguel Arcángel, condúcela a la luz. Todos los santos y santas de Dios, salgan a su encuentro. <strong>Amén.</strong></p>
+      <p>En el nombre del Padre, y del Hijo, y del Espíritu Santo. <strong>Amén.</strong></p>
+
+      <div class="bottom-nav">
+        <button class="nav-arrow-btn" id="prevDayBtn" onclick="changeDay(-1)">← Día anterior</button>
+        <button class="nav-arrow-btn primary" id="nextDayBtn" onclick="changeDay(1)">Siguiente día →</button>
       </div>
+    </article>
 
-    </main>
+    <footer>
+      <p class="serif" style="font-size:1.25rem; color:var(--accent-gold);">«Dichosos los muertos que mueren en el Señor.» — Apocalipsis 14, 13</p>
+      <p>María Maximina, vivirás siempre en nuestro corazón.</p>
+    </footer>
 
-  </div>
+  </main>
 
-  <!-- ======================================================================= -->
-  <!-- DATOS ÍNTEGROS DE LA NOVENA Y LÓGICA DE INTERACCIÓN                     -->
-  <!-- ======================================================================= -->
   <script>
-    // -------------------------------------------------------------------------
-    // 1. TEXTO COMPLETO DE LAS 30 PÁGINAS DEL PDF
-    // -------------------------------------------------------------------------
-    const NOVENA_DATA = {
-      oracionesTodosLosDias: {
-        senalCruz: "Por la señal de la santa cruz, de nuestros enemigos líbranos, Señor, Dios nuestro. En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.",
-        actoContricion: "Señor mío Jesucristo, Dios y Hombre verdadero, Creador, Padre y Redentor mío; por ser vos quien sois, bondad infinita, y porque os amo sobre todas las cosas, me pesa de todo corazón haberos ofendido. También me pesa porque podéis castigarme con las penas del infierno. Ayudado de vuestra divina gracia, propongo firmemente nunca más pecar, confesarme y cumplir la penitencia que me fuere impuesta. Amén.",
-        oracionInicial: [
-          "Padre bueno, Dios de la vida y de todo consuelo: aquí estamos reunidos como familia, con el corazón herido por la partida de María Maximina, nuestra querida madre y abuela. Venimos a ti porque sabemos que de tus manos salió y a tus manos ha vuelto.",
-          "Te damos gracias por su fe fiel, por su amabilidad y su sinceridad. Te damos gracias por su vida, por sus desvelos, por el pan que repartió, por las veces que rezó por nosotros cuando no lo sabíamos, por cada abrazo y cada consejo que hoy guardamos como un tesoro.",
-          "Mira con misericordia a tu hija. Perdona las faltas que por la fragilidad humana haya cometido, purifícala con tu amor y recíbela en la alegría de tus santos. Y a nosotros danos fe para esperar, fortaleza para seguir y amor para permanecer unidos. Por Jesucristo nuestro Señor. Amén."
-        ]
+    const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 horas
+    const KEY_COUNT = "novena_mm_contador_personal";
+    const KEY_LAST_LIT = "novena_mm_ultima_velita_24h";
+
+    // =========================================================================
+    // DATOS COMPLETOS DE LOS 9 DÍAS DE LA NOVENA
+    // =========================================================================
+    const novenaDays = [
+      {
+        num: 1,
+        label: "Primer Día",
+        title: "La fe que vence a la muerte",
+        readingRef: "Lectura: Juan 11, 21-27",
+        reading: [
+          "Marta dijo a Jesús: «Señor, si hubieras estado aquí, mi hermano no habría muerto. Pero sé que todo lo que pidas a Dios, él te lo concederá».",
+          "Jesús le dijo: «Tu hermano resucitará. Yo soy la resurrección y la vida. El que cree en mí, aunque muera, vivirá; y todo el que vive y cree en mí no morirá para siempre. ¿Crees esto?».",
+          "Ella respondió: «Sí, Señor, yo creo que tú eres el Cristo, el Hijo de Dios, el que tenía que venir al mundo»."
+        ],
+        psalmTitle: "Salmo 23 (22)",
+        psalmResp: "El Señor es mi pastor, nada me falta.",
+        psalmVerses: [
+          "El Señor me hace descansar en verdes praderas, me guía hacia aguas tranquilas y reanima mi alma.",
+          "Aunque camine por valles oscuros, no temo, porque tú, Señor, vas conmigo.",
+          "Tu bondad y tu amor me acompañan siempre, y viviré en tu casa por años sin término."
+        ],
+        meditation: [
+          "Marta habló a Jesús con la sinceridad del que sufre: «si hubieras estado aquí». También nosotros hemos pensado que las cosas pudieron ser distintas. El Señor no reprocha esa queja; la escucha y responde con una promesa.",
+          "Jesús no dice solamente que habrá resurrección: dice que él mismo es la resurrección. Quien se une a él no cae en el vacío. La muerte es una puerta, y al otro lado espera un rostro conocido y amado.",
+          "La fe de nuestros mayores nos llegó de sus labios y de su ejemplo. Ella fue muy fiel a Dios, y esa fidelidad es su mejor testimonio. Rezar hoy por María Maximina es también recoger esa herencia y responder juntos: «Sí, Señor, creemos»."
+        ],
+        prayer: "Señor Jesús, que lloraste por tu amigo Lázaro, llama por su nombre a María Maximina y dale la vida que no termina. Por Jesucristo nuestro Señor. Amén.",
+        purpose: "Guardar un momento para agradecer a Dios la fe recibida en familia."
       },
-
-      dias: [
-        {
-          numero: 1,
-          ordinal: "PRIMER DÍA",
-          titulo: "La fe que vence a la muerte",
-          lecturaCita: "Juan 11, 21-27",
-          lecturaTexto: [
-            "Marta dijo a Jesús: «Señor, si hubieras estado aquí, mi hermano no habría muerto. Pero sé que todo lo que pidas a Dios, él te lo concederá».",
-            "Jesús le dijo: «Tu hermano resucitará. Yo soy la resurrección y la vida. El que cree en mí, aunque muera, vivirá; y todo el que vive y cree en mí no morirá para siempre. ¿Crees esto?».",
-            "Ella respondió: «Sí, Señor, yo creo que tú eres el Cristo, el Hijo de Dios, el que tenía que venir al mundo»."
-          ],
-          salmoTitulo: "Salmo 23 (22)",
-          salmoRespuesta: "El Señor es mi pastor, nada me falta.",
-          salmoEstrofas: [
-            "El Señor me hace descansar en verdes praderas,\nme guía hacia aguas tranquilas y reanima mi alma.",
-            "Aunque camine por valles oscuros, no temo,\nporque tú, Señor, vas conmigo.",
-            "Tu bondad y tu amor me acompañan siempre,\ny viviré en tu casa por años sin término."
-          ],
-          meditacion: [
-            "Marta habló a Jesús con la sinceridad del que sufre: «si hubieras estado aquí». También nosotros hemos pensado que las cosas pudieron ser distintas. El Señor no reprocha esa queja; la escucha y responde con una promesa.",
-            "Jesús no dice solamente que habrá resurrección: dice que él mismo es la resurrección. Quien se une a él no cae en el vacío. La muerte es una puerta, y al otro lado espera un rostro conocido y amado.",
-            "La fe de nuestros mayores nos llegó de sus labios y de su ejemplo. Ella fue muy fiel a Dios, y esa fidelidad es su mejor testimonio. Rezar hoy por María Maximina es también recoger esa herencia y responder juntos: «Sí, Señor, creemos»."
-          ],
-          oracionDia: "Señor Jesús, que lloraste por tu amigo Lázaro, llama por su nombre a María Maximina y dale la vida que no termina. Por Jesucristo nuestro Señor. Amén.",
-          proposito: "Guardar un momento para agradecer a Dios la fe recibida en familia."
-        },
-        {
-          numero: 2,
-          ordinal: "SEGUNDO DÍA",
-          titulo: "La esperanza del reencuentro",
-          lecturaCita: "1 Tesalonicenses 4, 13-14. 17-18",
-          lecturaTexto: [
-            "Hermanos, no queremos que ignoren lo que sucede con los difuntos, para que no se entristezcan como los que no tienen esperanza.",
-            "Si creemos que Jesús murió y resucitó, del mismo modo Dios llevará consigo, por medio de Jesús, a los que han muerto en él. Así estaremos siempre con el Señor. Consuélense, pues, unos a otros con estas palabras."
-          ],
-          salmoTitulo: "Salmo 27 (26)",
-          salmoRespuesta: "El Señor es mi luz y mi salvación.",
-          salmoEstrofas: [
-            "El Señor es mi luz y mi salvación, ¿a quién temeré?\nEl Señor es la fortaleza de mi vida.",
-            "Una cosa pido al Señor:\nhabitar en su casa todos los días de mi vida.",
-            "Espero gozar de la bondad del Señor en la tierra de los vivos.\nSé fuerte, ten ánimo y espera en el Señor."
-          ],
-          meditacion: [
-            "San Pablo no prohíbe la tristeza. Llorar a una madre es justo, porque se la ha amado. Lo que nos pide es que no lloremos como quien lo da todo por perdido.",
-            "La esperanza cristiana no es un deseo débil: se apoya en un hecho, la resurrección de Cristo. Porque él salió del sepulcro, la despedida no es la última palabra.",
-            "«Consuélense unos a otros»: Dios quiere consolarnos también por medio de los hermanos. Una llamada, una visita, un recuerdo compartido pueden ser hoy la mano de Dios."
-          ],
-          oracionDia: "Señor, mantén viva en nosotros la esperanza de volver a abrazar a María Maximina en tu Reino. Por Jesucristo nuestro Señor. Amén.",
-          proposito: "Llamar o acompañar a quien en la familia esté más afligido."
-        },
-        {
-          numero: 3,
-          ordinal: "TERCER DÍA",
-          titulo: "El amor de una madre",
-          lecturaCita: "Proverbios 31, 10. 20. 25-30",
-          lecturaTexto: [
-            "Una mujer valiosa, ¿quién la hallará? Vale mucho más que las perlas. Abre sus manos al necesitado y tiende sus brazos al pobre.",
-            "Se reviste de fortaleza y dignidad. Habla con sabiduría y su lengua enseña con bondad. Está atenta a la marcha de su casa y no come el pan de balde.",
-            "Sus hijos se levantan y la llaman dichosa. Engañoso es el encanto y pasajera la belleza; la mujer que respeta al Señor, esa merece alabanza."
-          ],
-          salmoTitulo: "Salmo 128 (127)",
-          salmoRespuesta: "Dichosos los que temen al Señor.",
-          salmoEstrofas: [
-            "Dichoso el que respeta al Señor\ny sigue sus caminos.",
-            "Comerás del fruto de tu trabajo,\nserás feliz y te irá bien.",
-            "Que el Señor te bendiga todos los días de tu vida,\ny que veas a los hijos de tus hijos."
-          ],
-          meditacion: [
-            "La Biblia canta a la mujer que sostiene su casa. Sus grandes obras suelen ser pequeñas y diarias: madrugar, cocinar, cuidar, esperar despierta, callar a tiempo, aconsejar con ternura.",
-            "La recordamos amable y sincera: un trato bueno y una palabra verdadera son también formas de amar. Cada hijo guarda una imagen distinta de su madre. Hoy conviene ponerlas todas en común, porque juntas dibujan mejor lo que Dios hizo a través de ella.",
-            "Dios mismo compara su amor con el de una madre que consuela a su hijo (Isaías 66, 13). Lo que recibimos de ella era un reflejo de ese amor, que ahora la envuelve por completo."
-          ],
-          oracionDia: "Padre, recompensa con creces a María Maximina todo el amor que entregó a sus hijos y a sus nietos. Por Jesucristo nuestro Señor. Amén.",
-          proposito: "Contar en familia un recuerdo bonito de ella."
-        },
-        {
-          numero: 4,
-          ordinal: "CUARTO DÍA",
-          titulo: "El descanso en el Señor",
-          lecturaCita: "Mateo 11, 28-30",
-          lecturaTexto: [
-            "Dijo Jesús: «Vengan a mí todos los que están cansados y agobiados, y yo los aliviaré. Carguen con mi yugo y aprendan de mí, que soy manso y humilde de corazón, y encontrarán descanso para sus almas. Porque mi yugo es suave y mi carga ligera»."
-          ],
-          salmoTitulo: "Salmo 62 (61)",
-          salmoRespuesta: "Solo en Dios descansa mi alma.",
-          salmoEstrofas: [
-            "Solo en Dios descansa mi alma,\nde él viene mi salvación.",
-            "Solo él es mi roca y mi defensa;\ncon él no vacilaré.",
-            "Confíen en él en todo momento,\nabran ante él su corazón."
-          ],
-          meditacion: [
-            "Toda vida conoce cansancios: preocupaciones por los hijos, trabajos, enfermedades, penas que a veces no se cuentan. Jesús los conoce uno por uno.",
-            "A María Maximina el Señor le dice: «Ven». El descanso que ofrece no es un simple dormir, sino la paz de quien ha llegado a casa y ya no teme nada.",
-            "También los que quedamos estamos agobiados. La invitación es para nosotros: entregarle el dolor, las preguntas y los remordimientos, y dejar que él lleve la parte más pesada."
-          ],
-          oracionDia: "Señor manso y humilde, concede a María Maximina el descanso eterno y alivia el cansancio de quienes la lloramos. Por Jesucristo nuestro Señor. Amén.",
-          proposito: "Entregar a Jesús en silencio aquello que más nos pesa."
-        },
-        {
-          numero: 5,
-          ordinal: "QUINTO DÍA",
-          titulo: "La misericordia y el perdón",
-          lecturaCita: "Lucas 23, 39-43",
-          lecturaTexto: [
-            "Uno de los malhechores crucificados lo insultaba. Pero el otro lo reprendió y dijo: «Jesús, acuérdate de mí cuando llegues a tu Reino». Jesús le respondió: «Te aseguro que hoy estarás conmigo en el paraíso»."
-          ],
-          salmoTitulo: "Salmo 130 (129)",
-          salmoRespuesta: "Del Señor viene la misericordia.",
-          salmoEstrofas: [
-            "Desde lo más hondo clamo a ti, Señor,\nescucha mi voz.",
-            "Si llevas cuenta de las culpas, ¿quién podrá resistir?\nPero en ti está el perdón.",
-            "Mi alma espera al Señor\nmás que el centinela la aurora."
-          ],
-          meditacion: [
-            "Nadie llega ante Dios apoyado solo en sus méritos. Llegamos apoyados en su misericordia, como el buen ladrón, que solo pidió ser recordado y recibió el paraíso.",
-            "La Iglesia nos enseña a orar por los difuntos para que, purificados de toda mancha, contemplen el rostro de Dios. Nuestra oración es una forma de seguir amando.",
-            "Ella nos dejó el ejemplo de la sinceridad. El perdón sana también a los vivos. Si quedó una palabra sin decir o una herida sin cerrar, pongámosla hoy en las manos de Cristo: pidamos perdón y perdonemos de corazón."
-          ],
-          oracionDia: "Jesús misericordioso, acuérdate de María Maximina en tu Reino y perdona todas sus faltas. Por Jesucristo nuestro Señor. Amén.",
-          proposito: "Dar un paso de reconciliación con alguien."
-        },
-        {
-          numero: 6,
-          ordinal: "SEXTO DÍA",
-          titulo: "La unidad de la familia",
-          lecturaCita: "Colosenses 3, 12-15",
-          lecturaTexto: [
-            "Como elegidos y amados de Dios, revístanse de compasión, bondad, humildad, mansedumbre y paciencia. Sopórtense y perdónense unos a otros; como el Señor los perdonó, hagan también ustedes.",
-            "Y sobre todo, revístanse del amor, que es el lazo de la perfección. Que la paz de Cristo reine en sus corazones, y sean agradecidos."
-          ],
-          salmoTitulo: "Salmo 133 (132)",
-          salmoRespuesta: "¡Qué bueno es que los hermanos vivan unidos!",
-          salmoEstrofas: [
-            "Miren qué bueno y qué agradable\nes que los hermanos vivan unidos.",
-            "Es como aceite perfumado,\ncomo rocío que baja sobre los montes.",
-            "Allí envía el Señor la bendición\ny la vida para siempre."
-          ],
-          meditacion: [
-            "Muchas veces la madre es el punto donde todos se encuentran. Cuando ella falta, la familia puede dispersarse si no cuida ese lazo.",
-            "San Pablo no habla de familias perfectas, sino de personas que se soportan, se perdonan y vuelven a empezar. Eso exige humildad y paciencia, y Dios las concede a quien las pide.",
-            "El mejor homenaje a María Maximina no serán las flores, sino unos hijos que se buscan, se ayudan y se sientan juntos a la mesa."
-          ],
-          oracionDia: "Señor, que el amor que María Maximina sembró mantenga unidos a sus hijos y a toda su descendencia. Por Jesucristo nuestro Señor. Amén.",
-          proposito: "Proponer un encuentro familiar para después de la novena."
-        },
-        {
-          numero: 7,
-          ordinal: "SÉPTIMO DÍA",
-          titulo: "Consuelo en las manos de Dios",
-          lecturaCita: "Sabiduría 3, 1-6. 9",
-          lecturaTexto: [
-            "Las almas de los justos están en las manos de Dios, y ningún tormento las alcanzará. A los ojos de los necios parecían muertos, pero ellos están en paz.",
-            "Su esperanza estaba llena de inmortalidad. Dios los puso a prueba como oro en el crisol y los halló dignos de sí. Los que confían en él comprenderán la verdad, y los fieles permanecerán junto a él en el amor."
-          ],
-          salmoTitulo: "Salmo 34 (33)",
-          salmoRespuesta: "El Señor está cerca de los que sufren.",
-          salmoEstrofas: [
-            "Bendigo al Señor en todo momento,\nsu alabanza está siempre en mi boca.",
-            "Busqué al Señor y él me respondió,\nme libró de todos mis temores.",
-            "El Señor está cerca de los corazones heridos\ny salva a los que están abatidos."
-          ],
-          meditacion: [
-            "«Están en las manos de Dios»: no hay lugar más seguro. Las manos que formaron a María Maximina en el seno de su madre son las mismas que hoy la sostienen.",
-            "El oro se purifica en el fuego. Las pruebas que ella atravesó, vividas con fe, no se perdieron: Dios las recoge y les da un valor que nosotros no alcanzamos a ver.",
-            "Jesús llamó dichosos a los que lloran, porque serán consolados (Mateo 5, 4). El consuelo quizá no llegue de golpe, pero llega: en la oración, en los sacramentos y en la compañía de los que nos quieren."
-          ],
-          oracionDia: "Dios de todo consuelo, guarda en tus manos a María Maximina y enjuga las lágrimas de su familia. Por Jesucristo nuestro Señor. Amén.",
-          proposito: "Participar en la Santa Misa o hacer una comunión espiritual por ella."
-        },
-        {
-          numero: 8,
-          ordinal: "OCTAVO DÍA",
-          titulo: "Con María, al pie de la cruz",
-          lecturaCita: "Juan 19, 25-27",
-          lecturaTexto: [
-            "Junto a la cruz de Jesús estaban su madre, la hermana de su madre, María la de Cleofás y María Magdalena. Jesús, al ver a su madre y junto a ella al discípulo que amaba, dijo: «Mujer, ahí tienes a tu hijo». Luego dijo al discípulo: «Ahí tienes a tu madre». Y desde aquella hora el discípulo la recibió en su casa."
-          ],
-          salmoTitulo: "Magníficat (Lucas 1, 46-55)",
-          salmoRespuesta: "Proclama mi alma la grandeza del Señor.",
-          salmoEstrofas: [
-            "Mi espíritu se alegra en Dios, mi Salvador,\nporque ha mirado la humildad de su servidora.",
-            "El Poderoso ha hecho en mí obras grandes;\nsu nombre es santo.",
-            "Su misericordia llega a sus fieles\nde generación en generación."
-          ],
-          meditacion: [
-            "La Virgen no huyó del dolor: permaneció de pie. Ella sabe lo que es perder a quien más se ama y sabe esperar el amanecer de la Pascua.",
-            "En la cruz, Jesús nos la dio por madre. Quienes hoy extrañan a su mamá de la tierra no quedan huérfanos: tienen una Madre en el cielo que los cubre con su manto.",
-            "A ella, que tantas veces fue invocada con el «ruega por nosotros en la hora de nuestra muerte», confiamos a María Maximina para que la presente ante su Hijo."
-          ],
-          oracionDia: "Virgen del Carmen, consuelo de las almas, toma de la mano a María Maximina y llévala a Jesús. Por Jesucristo nuestro Señor. Amén.",
-          proposito: "Rezar un misterio del Santo Rosario por su alma."
-        },
-        {
-          numero: 9,
-          ordinal: "NOVENO DÍA",
-          titulo: "La casa del Padre",
-          lecturaCita: "Juan 14, 1-3; Apocalipsis 21, 3-4",
-          lecturaTexto: [
-            "Dijo Jesús: «No se turbe su corazón. Crean en Dios y crean también en mí. En la casa de mi Padre hay muchas moradas. Voy a prepararles un lugar, y volveré para llevarlos conmigo, para que donde yo esté, estén también ustedes».",
-            "Dios mismo estará con ellos. Enjugará toda lágrima de sus ojos, y ya no habrá muerte, ni llanto, ni dolor."
-          ],
-          salmoTitulo: "Salmo 121 (120)",
-          salmoRespuesta: "Mi auxilio viene del Señor.",
-          salmoEstrofas: [
-            "Levanto mis ojos a los montes, ¿de dónde vendrá mi auxilio?\nMi auxilio viene del Señor, que hizo el cielo y la tierra.",
-            "No duerme ni reposa el que te guarda;\nel Señor es tu sombra protectora.",
-            "El Señor guarda tus salidas y tus entradas,\nahora y por siempre."
-          ],
-          meditacion: [
-            "Terminamos la novena, pero no termina el amor. Seguiremos recordando a María Maximina en la Eucaristía, donde el cielo y la tierra se encuentran.",
-            "Jesús habla de una casa con muchas moradas y de un lugar preparado. El cielo es hogar: allí no hay enfermedad, ni cansancio, ni despedidas.",
-            "Mientras llega nuestra hora, vivamos de modo que podamos reunirnos con ella: con fe sencilla, con obras de caridad y con el corazón en paz.",
-            "Gracias, madre. Gracias, abuela, por tu fidelidad a Dios, tu amabilidad y tu sinceridad. Que Dios te tenga en su gloria."
-          ],
-          oracionDia: "Padre eterno, abre las puertas de tu casa a María Maximina y reúnenos un día con ella en tu presencia. Por Jesucristo nuestro Señor. Amén.",
-          proposito: "Ofrecer una obra de caridad en su nombre."
-        }
-      ],
-
-      peticionesComunes: [
-        "Por María Maximina, para que goce de la luz de tu rostro.",
-        "Por sus hijos, para que encuentren en ti fortaleza y paz.",
-        "Por sus nietos y toda su descendencia, para que conserven la fe que recibieron.",
-        "Por todos los difuntos de nuestra familia y las almas más necesitadas del purgatorio."
-      ],
-
-      gozos: {
-        coro: "Recíbela, buen Señor, en los brazos de tu amor.",
-        estrofas: [
-          "Tú que eres vida y camino,\nsendero de eternidad,\nllévala por tu bondad\na su feliz destino.",
-          "Por las noches de desvelo\nque por sus hijos pasó,\npor el amor que sembró,\ndale descanso en el cielo.",
-          "Por su fe firme y sencilla,\nsu trato amable y sincero,\nllévala, Pastor bueno,\ndonde tu luz siempre brilla.",
-          "Si algo debe todavía,\nque tu sangre redentora\nla purifique en esta hora\ny la llene de alegría.",
-          "Y a nosotros, que lloramos,\ndanos fe, unión y consuelo,\nhasta que juntos al cielo\ncontigo, Señor, vayamos."
-        ]
+      {
+        num: 2,
+        label: "Segundo Día",
+        title: "La esperanza del reencuentro",
+        readingRef: "Lectura: 1 Tesalonicenses 4, 13-14. 17-18",
+        reading: [
+          "Hermanos, no queremos que ignoren lo que sucede con los difuntos, para que no se entristezcan como los que no tienen esperanza.",
+          "Si creemos que Jesús murió y resucitó, del mismo modo Dios llevará consigo, por medio de Jesús, a los que han muerto en él. Así estaremos siempre con el Señor. Consuélense, pues, unos a otros con estas palabras."
+        ],
+        psalmTitle: "Salmo 27 (26)",
+        psalmResp: "El Señor es mi luz y mi salvación.",
+        psalmVerses: [
+          "El Señor es mi luz y mi salvación, ¿a quién temeré? El Señor es la fortaleza de mi vida.",
+          "Una cosa pido al Señor: habitar en su casa todos los días de mi vida.",
+          "Espero gozar de la bondad del Señor en la tierra de los vivos. Sé fuerte, ten ánimo y espera en el Señor."
+        ],
+        meditation: [
+          "San Pablo no prohíbe la tristeza. Llorar a una madre es justo, porque se la ha amado. Lo que nos pide es que no lloremos como quien lo da todo por perdido.",
+          "La esperanza cristiana no es un deseo débil: se apoya en un hecho, la resurrección de Cristo. Porque él salió del sepulcro, la despedida no es la última palabra.",
+          "«Consuélense unos a otros»: Dios quiere consolarnos también por medio de los hermanos. Una llamada, una visita, un recuerdo compartido pueden ser hoy la mano de Dios."
+        ],
+        prayer: "Señor, mantén viva en nosotros la esperanza de volver a abrazar a María Maximina en tu Reino. Por Jesucristo nuestro Señor. Amén.",
+        purpose: "Llamar o acompañar a quien en la familia esté más afligido."
       },
-
-      letanias: {
-        inicio: [
-          { inv: "Señor, ten piedad.", resp: "Señor, ten piedad." },
-          { inv: "Cristo, ten piedad.", resp: "Cristo, ten piedad." },
-          { inv: "Señor, ten piedad.", resp: "Señor, ten piedad." },
-          { inv: "Cristo, óyenos.", resp: "Cristo, óyenos." },
-          { inv: "Cristo, escúchanos.", resp: "Cristo, escúchanos." },
-          { inv: "Dios, Padre celestial,", resp: "ten piedad de ella." },
-          { inv: "Dios Hijo, Redentor del mundo,", resp: "ten piedad de ella." },
-          { inv: "Dios Espíritu Santo,", resp: "ten piedad de ella." },
-          { inv: "Santísima Trinidad, un solo Dios,", resp: "ten piedad de ella." }
+      {
+        num: 3,
+        label: "Tercer Día",
+        title: "El amor de una madre",
+        readingRef: "Lectura: Proverbios 31, 10. 20. 25-30",
+        reading: [
+          "Una mujer valiosa, ¿quién la hallará? Vale mucho más que las perlas. Abre sus manos al necesitado y tiende sus brazos al pobre.",
+          "Se reviste de fortaleza y dignidad. Habla con sabiduría y su lengua enseña con bondad. Está atenta a la marcha de su casa y no come el pan de balde.",
+          "Sus hijos se levantan y la llaman dichosa. Engañoso es el encanto y pasajera la belleza; la mujer que respeta al Señor, esa merece alabanza."
         ],
-        invocacionesMaria: [
-          "Santa María",
-          "Santa Madre de Dios",
-          "Santa Virgen de las vírgenes",
-          "Madre de Cristo",
-          "Madre de la Iglesia",
-          "Madre de la misericordia",
-          "Madre de la divina gracia",
-          "Madre de la esperanza",
-          "Madre purísima",
-          "Madre castísima",
-          "Madre siempre virgen",
-          "Madre inmaculada",
-          "Madre amable",
-          "Madre admirable",
-          "Madre del buen consejo",
-          "Madre del Creador",
-          "Madre del Salvador",
-          "Virgen prudentísima",
-          "Virgen digna de veneración",
-          "Virgen digna de alabanza",
-          "Virgen poderosa",
-          "Virgen clemente",
-          "Virgen fiel",
-          "Espejo de justicia",
-          "Trono de sabiduría",
-          "Causa de nuestra alegría",
-          "Vaso espiritual",
-          "Vaso digno de honor",
-          "Vaso insigne de devoción",
-          "Rosa mística",
-          "Torre de David",
-          "Torre de marfil",
-          "Casa de oro",
-          "Arca de la alianza",
-          "Puerta del cielo",
-          "Estrella de la mañana",
-          "Salud de los enfermos",
-          "Refugio de los pecadores",
-          "Consuelo de los migrantes",
-          "Consoladora de los afligidos",
-          "Auxilio de los cristianos",
-          "Reina de los ángeles",
-          "Reina de los patriarcas",
-          "Reina de los profetas",
-          "Reina de los apóstoles",
-          "Reina de los mártires",
-          "Reina de los confesores",
-          "Reina de las vírgenes",
-          "Reina de todos los santos",
-          "Reina concebida sin pecado original",
-          "Reina asunta a los cielos",
-          "Reina del Santísimo Rosario",
-          "Reina de la familia",
-          "Reina de la paz"
+        psalmTitle: "Salmo 128 (127)",
+        psalmResp: "Dichosos los que temen al Señor.",
+        psalmVerses: [
+          "Dichoso el que respeta al Señor y sigue sus caminos.",
+          "Comerás del fruto de tu trabajo, serás feliz y te irá bien.",
+          "Que el Señor te bendiga todos los días de tu vida, y que veas a los hijos de tus hijos."
         ],
-        cordero: [
-          { inv: "Cordero de Dios, que quitas el pecado del mundo,", resp: "perdónala, Señor." },
-          { inv: "Cordero de Dios, que quitas el pecado del mundo,", resp: "escúchala, Señor." },
-          { inv: "Cordero de Dios, que quitas el pecado del mundo,", resp: "ten misericordia de ella." }
+        meditation: [
+          "La Biblia canta a la mujer que sostiene su casa. Sus grandes obras suelen ser pequeñas y diarias: madrugar, cocinar, cuidar, esperar despierta, callar a tiempo, aconsejar con ternura.",
+          "La recordamos amable y sincera: un trato bueno y una palabra verdadera son también formas de amar. Cada hijo guarda una imagen distinta de su madre. Hoy conviene ponerlas todas en común, porque juntas dibujan mejor lo que Dios hizo a través de ella.",
+          "Dios mismo compara su amor con el de una madre que consuela a su hijo (Isaías 66, 13). Lo que recibimos de ella era un reflejo de ese amor, que ahora la envuelve por completo."
         ],
-        laSalve: "Dios te salve, Reina y Madre de misericordia, vida, dulzura y esperanza nuestra; Dios te salve. A ti llamamos los desterrados hijos de Eva; a ti suspiramos, gimiendo y llorando en este valle de lágrimas. Ea, pues, Señora, abogada nuestra, vuelve a nosotros esos tus ojos misericordiosos; y después de este destierro, muéstranos a Jesús, fruto bendito de tu vientre. ¡Oh clementísima, oh piadosa, oh dulce Virgen María!",
-        salveVersiculo: "Ruega por nosotros, Santa Madre de Dios.",
-        salveRespuesta: "Para que seamos dignos de alcanzar las promesas de nuestro Señor Jesucristo. Amén.",
-        oracionFinal: [
-          "Señor Dios, te damos gracias por habernos reunido en tu nombre. En tus manos dejamos a María Maximina Rodríguez de Lozano. Tú conoces su historia entera, sus alegrías y sus sufrimientos. Mírala con ojos de Padre y concédele la paz que el mundo no puede dar.",
-          "Bendice a sus hijos: sostenlos cuando la ausencia pese, cuando lleguen las fechas que ella llenaba y cuando busquen su voz. Bendice a sus nietos y a toda su familia, y haz que su recuerdo nos acerque más a ti.",
-          "San José, patrono de la buena muerte, ruega por ella. San Miguel Arcángel, condúcela a la luz. Todos los santos y santas de Dios, salgan a su encuentro. Amén.",
-          "En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén."
-        ]
+        prayer: "Padre, recompensa con creces a María Maximina todo el amor que entregó a sus hijos y a sus nietos. Por Jesucristo nuestro Señor. Amén.",
+        purpose: "Contar en familia un recuerdo bonito de ella."
+      },
+      {
+        num: 4,
+        label: "Cuarto Día",
+        title: "El descanso en el Señor",
+        readingRef: "Lectura: Mateo 11, 28-30",
+        reading: [
+          "Dijo Jesús: «Vengan a mí todos los que están cansados y agobiados, y yo los aliviaré. Carguen con mi yugo y aprendan de mí, que soy manso y humilde de corazón, y encontrarán descanso para sus almas. Porque mi yugo es suave y mi carga ligera»."
+        ],
+        psalmTitle: "Salmo 62 (61)",
+        psalmResp: "Solo en Dios descansa mi alma.",
+        psalmVerses: [
+          "Solo en Dios descansa mi alma, de él viene mi salvación.",
+          "Solo él es mi roca y mi defensa; con él no vacilaré.",
+          "Confíen en él en todo momento, abran ante él su corazón."
+        ],
+        meditation: [
+          "Toda vida conoce cansancios: preocupaciones por los hijos, trabajos, enfermedades, penas que a veces no se cuentan. Jesús los conoce uno por uno.",
+          "A María Maximina el Señor le dice: «Ven». El descanso que ofrece no es un simple dormir, sino la paz de quien ha llegado a casa y ya no teme nada.",
+          "También los que quedamos estamos agobiados. La invitación es para nosotros: entregarle el dolor, las preguntas y los remordimientos, y dejar que él lleve la parte más pesada."
+        ],
+        prayer: "Señor manso y humilde, concede a María Maximina el descanso eterno y alivia el cansancio de quienes la lloramos. Por Jesucristo nuestro Señor. Amén.",
+        purpose: "Entregar a Jesús en silencio aquello que más nos pesa."
+      },
+      {
+        num: 5,
+        label: "Quinto Día",
+        title: "La misericordia y el perdón",
+        readingRef: "Lectura: Lucas 23, 39-43",
+        reading: [
+          "Uno de los malhechores crucificados lo insultaba. Pero el otro lo reprendió y dijo: «Jesús, acuérdate de mí cuando llegues a tu Reino».",
+          "Jesús le respondió: «Te aseguro que hoy estarás conmigo en el paraíso»."
+        ],
+        psalmTitle: "Salmo 130 (129)",
+        psalmResp: "Del Señor viene la misericordia.",
+        psalmVerses: [
+          "Desde lo más hondo clamo a ti, Señor, escucha mi voz.",
+          "Si llevas cuenta de las culpas, ¿quién podrá resistir? Pero en ti está el perdón.",
+          "Mi alma espera al Señor más que el centinela la aurora."
+        ],
+        meditation: [
+          "Nadie llega ante Dios apoyado solo en sus méritos. Llegamos apoyados en su misericordia, como el buen ladrón, que solo pidió ser recordado y recibió el paraíso.",
+          "La Iglesia nos enseña a orar por los difuntos para que, purificados de toda mancha, contemplen el rostro de Dios. Nuestra oración es una forma de seguir amando.",
+          "Ella nos dejó el ejemplo de la sinceridad. El perdón sana también a los vivos. Si quedó una palabra sin decir o una herida sin cerrar, pongámosla hoy en las manos de Cristo: pidamos perdón y perdonemos de corazón."
+        ],
+        prayer: "Jesús misericordioso, acuérdate de María Maximina en tu Reino y perdona todas sus faltas. Por Jesucristo nuestro Señor. Amén.",
+        purpose: "Dar un paso de reconciliación con alguien."
+      },
+      {
+        num: 6,
+        label: "Sexto Día",
+        title: "La unidad de la familia",
+        readingRef: "Lectura: Colosenses 3, 12-15",
+        reading: [
+          "Como elegidos y amados de Dios, revístanse de compasión, bondad, humildad, mansedumbre y paciencia. Sopórtense y perdónense unos a otros; como el Señor los perdonó, hagan también ustedes.",
+          "Y sobre todo, revístanse del amor, que es el lazo de la perfección. Que la paz de Cristo reine en sus corazones, y sean agradecidos."
+        ],
+        psalmTitle: "Salmo 133 (132)",
+        psalmResp: "¡Qué bueno es que los hermanos vivan unidos!",
+        psalmVerses: [
+          "Miren qué bueno y qué agradable es que los hermanos vivan unidos.",
+          "Es como aceite perfumado, como rocío que baja sobre los montes.",
+          "Allí envía el Señor la bendición y la vida para siempre."
+        ],
+        meditation: [
+          "Muchas veces la madre es el punto donde todos se encuentran. Cuando ella falta, la familia puede dispersarse si no cuida ese lazo.",
+          "San Pablo no habla de familias perfectas, sino de personas que se soportan, se perdonan y vuelven a empezar. Eso exige humildad y paciencia, y Dios las concede a quien las pide.",
+          "El mejor homenaje a María Maximina no serán las flores, sino unos hijos que se buscan, se ayudan y se sientan juntos a la mesa."
+        ],
+        prayer: "Señor, que el amor que María Maximina sembró mantenga unidos a sus hijos y a toda su descendencia. Por Jesucristo nuestro Señor. Amén.",
+        purpose: "Proponer un encuentro familiar para después de la novena."
+      },
+      {
+        num: 7,
+        label: "Séptimo Día",
+        title: "Consuelo en las manos de Dios",
+        readingRef: "Lectura: Sabiduría 3, 1-6. 9",
+        reading: [
+          "Las almas de los justos están en las manos de Dios, y ningún tormento las alcanzará. A los ojos de los necios parecían muertos, pero ellos están en paz.",
+          "Su esperanza estaba llena de inmortalidad. Dios los puso a prueba como oro en el crisol y los halló dignos de sí. Los que confían en él comprenderán la verdad, y los fieles permanecerán junto a él en el amor."
+        ],
+        psalmTitle: "Salmo 34 (33)",
+        psalmResp: "El Señor está cerca de los que sufren.",
+        psalmVerses: [
+          "Bendigo al Señor en todo momento, su alabanza está siempre en mi boca.",
+          "Busqué al Señor y él me respondió, me libró de todos mis temores.",
+          "El Señor está cerca de los corazones heridos y salva a los que están abatidos."
+        ],
+        meditation: [
+          "«Están en las manos de Dios»: no hay lugar más seguro. Las manos que formaron a María Maximina en el seno de su madre son las mismas que hoy la sostienen.",
+          "El oro se purifica en el fuego. Las pruebas que ella atravesó, vividas con fe, no se perdieron: Dios las recoge y les da un valor que nosotros no alcanzamos a ver.",
+          "Jesús llamó dichosos a los que lloran, porque serán consolados (Mateo 5, 4). El consuelo quizá no llegue de golpe, pero llega: en la oración, en los sacramentos y en la compañía de los que nos quieren."
+        ],
+        prayer: "Dios de todo consuelo, guarda en tus manos a María Maximina y enjuga las lágrimas de su familia. Por Jesucristo nuestro Señor. Amén.",
+        purpose: "Participar en la Santa Misa o hacer una comunión espiritual por ella."
+      },
+      {
+        num: 8,
+        label: "Octavo Día",
+        title: "Con María, al pie de la cruz",
+        readingRef: "Lectura: Juan 19, 25-27",
+        reading: [
+          "Junto a la cruz de Jesús estaban su madre, la hermana de su madre, María la de Cleofás y María Magdalena. Jesús, al ver a su madre y junto a ella al discípulo que amaba, dijo: «Mujer, ahí tienes a tu hijo». Luego dijo al discípulo: «Ahí tienes a tu madre». Y desde aquella hora el discípulo la recibió en su casa."
+        ],
+        psalmTitle: "Magníficat (Lucas 1, 46-55)",
+        psalmResp: "Proclama mi alma la grandeza del Señor.",
+        psalmVerses: [
+          "Mi espíritu se alegra en Dios, mi Salvador, porque ha mirado la humildad de su servidora.",
+          "El Poderoso ha hecho en mí obras grandes; su nombre es santo.",
+          "Su misericordia llega a sus fieles de generación en generación."
+        ],
+        meditation: [
+          "La Virgen no huyó del dolor: permaneció de pie. Ella sabe lo que es perder a quien más se ama y sabe esperar el amanecer de la Pascua.",
+          "En la cruz, Jesús nos la dio por madre. Quienes hoy extrañan a su mamá de la tierra no quedan huérfanos: tienen una Madre en el cielo que los cubre con su manto.",
+          "A ella, que tantas veces fue invocada con el «ruega por nosotros en la hora de nuestra muerte», confiamos a María Maximina para que la presente ante su Hijo."
+        ],
+        prayer: "Virgen del Carmen, consuelo de las almas, toma de la mano a María Maximina y llévala a Jesús. Por Jesucristo nuestro Señor. Amén.",
+        purpose: "Rezar un misterio del Santo Rosario por su alma."
+      },
+      {
+        num: 9,
+        label: "Noveno Día",
+        title: "La casa del Padre",
+        readingRef: "Lectura: Juan 14, 1-3; Apocalipsis 21, 3-4",
+        reading: [
+          "Dijo Jesús: «No se turbe su corazón. Crean en Dios y crean también en mí. En la casa de mi Padre hay muchas moradas. Voy a prepararles un lugar, y volveré para llevarlos conmigo, para que donde yo esté, estén también ustedes».",
+          "Dios mismo estará con ellos. Enjugará toda lágrima de sus ojos, y ya no habrá muerte, ni llanto, ni dolor."
+        ],
+        psalmTitle: "Salmo 121 (120)",
+        psalmResp: "Mi auxilio viene del Señor.",
+        psalmVerses: [
+          "Levanto mis ojos a los montes, ¿de dónde vendrá mi auxilio? Mi auxilio viene del Señor, que hizo el cielo y la tierra.",
+          "No duerme ni reposa el que te guarda; el Señor es tu sombra protectora.",
+          "El Señor guarda tus salidas y tus entradas, ahora y por siempre."
+        ],
+        meditation: [
+          "Terminamos la novena, pero no termina el amor. Seguiremos recordando a María Maximina en la Eucaristía, donde el cielo y la tierra se encuentran.",
+          "Jesús habla de una casa con muchas moradas y de un lugar preparado. El cielo es hogar: allí no hay enfermedad, ni cansancio, ni despedidas.",
+          "Mientras llega nuestra hora, vivamos de modo que podamos reunirnos con ella: con fe sencilla, con obras de caridad y con el corazón en paz.",
+          "Gracias, madre. Gracias, abuela, por tu fidelidad a Dios, tu amabilidad y tu sinceridad. Que Dios te tenga en su gloria."
+        ],
+        prayer: "Padre eterno, abre las puertas de tu casa a María Maximina y reúnenos un día con ella en tu presencia. Por Jesucristo nuestro Señor. Amén.",
+        purpose: "Ofrecer una obra de caridad en su nombre."
       }
-    };
+    ];
 
-    // -------------------------------------------------------------------------
-    // 2. ESTADO DE LA APLICACIÓN Y PERSISTENCIA
-    // -------------------------------------------------------------------------
-    const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+    const litanyInvocations = [
+      "Santa María", "Santa Madre de Dios", "Santa Virgen de las vírgenes",
+      "Madre de Cristo", "Madre de la Iglesia", "Madre de la misericordia",
+      "Madre de la divina gracia", "Madre de la esperanza", "Madre purísima",
+      "Madre castísima", "Madre siempre virgen", "Madre inmaculada",
+      "Madre amable", "Madre admirable", "Madre del buen consejo",
+      "Madre del Creador", "Madre del Salvador", "Virgen prudentísima",
+      "Virgen digna de veneración", "Virgen digna de alabanza", "Virgen poderosa",
+      "Virgen clemente", "Virgen fiel", "Espejo de justicia",
+      "Trono de sabiduría", "Causa de nuestra alegría", "Vaso espiritual",
+      "Vaso digno de honor", "Vaso insigne de devoción", "Rosa mística",
+      "Torre de David", "Torre de marfil", "Casa de oro",
+      "Arca de la alianza", "Puerta del cielo", "Estrella de la mañana",
+      "Salud de los enfermos", "Refugio de los pecadores", "Consuelo de los migrantes",
+      "Consoladora de los afligidos", "Auxilio de los cristianos", "Reina de los ángeles",
+      "Reina de los patriarcas", "Reina de los profetas", "Reina de los apóstoles",
+      "Reina de los mártires", "Reina de los confesores", "Reina de las vírgenes",
+      "Reina de todos los santos", "Reina concebida sin pecado original",
+      "Reina asunta a los cielos", "Reina del Santísimo Rosario",
+      "Reina de la familia", "Reina de la paz"
+    ];
 
-    let selectedDay = parseInt(localStorage.getItem('novena_mm_day')) || 1;
-    let currentStep = 1; // 1: Inicio, 2: Día, 3: Finales, 4: Gozos, 5: Letanías
-    let fontMultiplier = parseFloat(localStorage.getItem('novena_mm_font_mult')) || 1.0;
-    let totalCandlesLit = parseInt(localStorage.getItem('novena_mm_candles_total')) || 0;
-    let lastCandleLitTimestamp = parseInt(localStorage.getItem('novena_mm_candle_ts')) || 0;
-    let completedDays = JSON.parse(localStorage.getItem('novena_mm_completed') || '[]');
-    let aveMariaCount = 0;
-    let countdownInterval = null;
+    let currentDay = 1;
+    let fontScale = 1;
 
-    // -------------------------------------------------------------------------
-    // 3. INICIALIZACIÓN AL CARGAR LA PÁGINA
-    // -------------------------------------------------------------------------
-    document.addEventListener('DOMContentLoaded', () => {
-      updateFontButtonsUI();
-      renderCandleState();
-      renderDaysGrid();
-      initCelestialParticles();
-
-      // Actualizar cada 30 segundos el contador de 24h de la velita
-      countdownInterval = setInterval(renderCandleState, 30000);
-    });
-
-    // -------------------------------------------------------------------------
-    // 4. LÓGICA DE LA VELITA DE 24 HORAS
-    // -------------------------------------------------------------------------
-    function isCandleCurrentlyLit() {
-      if (!lastCandleLitTimestamp) return false;
-      const elapsed = Date.now() - lastCandleLitTimestamp;
-      return elapsed < TWENTY_FOUR_HOURS_MS;
+    // =========================================================================
+    // CONTADOR PERSONAL DE VELITAS (CADA 24 HORAS EN EL DISPOSITIVO)
+    // =========================================================================
+    function getPersonalCount() {
+      return parseInt(localStorage.getItem(KEY_COUNT) || "0", 10);
     }
 
-    function igniteDailyCandle() {
-      if (isCandleCurrentlyLit()) return;
-
-      lastCandleLitTimestamp = Date.now();
-      totalCandlesLit += 1;
-
-      localStorage.setItem('novena_mm_candle_ts', lastCandleLitTimestamp.toString());
-      localStorage.setItem('novena_mm_candles_total', totalCandlesLit.toString());
-
-      // Vibración suave táctil si el teléfono lo soporta
-      if (navigator.vibrate) {
-        navigator.vibrate([60, 40, 90]);
-      }
-
-      // Animación ascendente de luz/bendición
-      triggerBlessingAnimation();
-
-      // Actualizar interfaz visual de la vela
-      renderCandleState();
-
-      // Mostrar mensaje reconfortante
-      showToast("Tu velita está encendida hoy por María Maximina ✨");
+    function renderPersonalCount() {
+      document.getElementById("candleCount").textContent = getPersonalCount();
     }
 
-    function triggerBlessingAnimation() {
-      const layer = document.getElementById('blessing-animation-layer');
-      if (!layer) return;
+    function lightCandle() {
+      const lastLit = parseInt(localStorage.getItem(KEY_LAST_LIT) || "0", 10);
+      const now = Date.now();
+      if (now - lastLit < COOLDOWN_MS) return;
 
-      const el = document.createElement('div');
-      el.className = 'blessing-float bg-[#1B263B]/90 text-[#F5DC8E] border border-[#E8C96B] px-4 py-1.5 rounded-full text-sm font-bold shadow-lg';
-      el.textContent = '✨ Luz y paz para nuestra abuela ✨';
-      layer.appendChild(el);
+      const nextCount = getPersonalCount() + 1;
+      localStorage.setItem(KEY_COUNT, String(nextCount));
+      localStorage.setItem(KEY_LAST_LIT, String(now));
 
-      setTimeout(() => {
-        el.remove();
-      }, 2300);
+      renderPersonalCount();
+      updateCandleUI();
     }
 
-    function renderCandleState() {
-      const isLit = isCandleCurrentlyLit();
-      const unlitBox = document.getElementById('candle-state-unlit');
-      const litBox = document.getElementById('candle-state-lit');
-      const flameGroup = document.getElementById('svg-flame-group');
-      const unlitWick = document.getElementById('svg-unlit-wick');
-      const candleHalo = document.getElementById('candle-halo');
-      const candleWax = document.getElementById('svg-candle-wax');
-      const totalLabel = document.getElementById('total-candles-label');
+    function updateCandleUI() {
+      const lastLit = parseInt(localStorage.getItem(KEY_LAST_LIT) || "0", 10);
+      const now = Date.now();
+      const diff = now - lastLit;
+      const btn = document.getElementById("lightBtn");
+      const msg = document.getElementById("cooldownMsg");
+      const flame = document.getElementById("flameWrap");
 
-      // Actualizar texto del contador simbólico total
-      if (totalLabel) {
-        if (totalCandlesLit === 1) {
-          totalLabel.textContent = "Has encendido 1 velita en su memoria";
-        } else {
-          totalLabel.textContent = `Has encendido ${totalCandlesLit} velitas en su memoria`;
-        }
-      }
+      if (lastLit > 0 && diff < COOLDOWN_MS) {
+        const remaining = COOLDOWN_MS - diff;
+        const hrs = Math.floor(remaining / (1000 * 60 * 60));
+        const mins = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
 
-      if (isLit) {
-        unlitBox.classList.add('hidden');
-        litBox.classList.remove('hidden');
-        flameGroup.classList.remove('hidden');
-        unlitWick.classList.add('hidden');
-        candleHalo.classList.remove('hidden');
-        candleWax.setAttribute('fill', 'url(#waxLit)');
-
-        // Calcular tiempo restante para completar 24h
-        const remainingMs = TWENTY_FOUR_HOURS_MS - (Date.now() - lastCandleLitTimestamp);
-        const totalMinutes = Math.max(1, Math.ceil(remainingMs / 60000));
-        const hours = Math.floor(totalMinutes / 60);
-        const minutes = totalMinutes % 60;
-
-        const countdownEl = document.getElementById('candle-countdown-text');
-        if (countdownEl) {
-          countdownEl.textContent = `Encendida • Podrás encender otra en ${hours}h ${minutes}m`;
-        }
+        flame.classList.remove("unlit");
+        btn.disabled = true;
+        btn.textContent = "✨ Tu velita está encendida";
+        msg.textContent = `Contador personal activo • Podrás encender otra velita en ${hrs}h ${mins}m.`;
       } else {
-        unlitBox.classList.remove('hidden');
-        litBox.classList.add('hidden');
-        flameGroup.classList.add('hidden');
-        unlitWick.classList.remove('hidden');
-        candleHalo.classList.add('hidden');
-        candleWax.setAttribute('fill', 'url(#waxUnlit)');
+        flame.classList.add("unlit");
+        btn.disabled = false;
+        btn.textContent = "🕯️ Encender una velita por ella";
+        msg.textContent = "Contador personal • Listo para encender tu velita de hoy.";
       }
     }
 
-    // -------------------------------------------------------------------------
-    // 5. RENDERIZADO DE LOS 9 DÍAS EN PORTADA (BOTONES GRANDES Y CLAROS)
-    // -------------------------------------------------------------------------
-    function renderDaysGrid() {
-      const grid = document.getElementById('days-grid');
-      if (!grid) return;
-
-      grid.innerHTML = NOVENA_DATA.dias.map((dia, idx) => {
-        const isCompleted = completedDays.includes(dia.numero);
-        const delay = idx * 40;
-
-        return `
-          <button onclick="startPrayerFlow(${dia.numero}, 1)"
-            style="animation-delay: ${delay}ms"
-            class="stagger-card btn-tactile w-full text-left p-4 rounded-2xl bg-white hover:bg-[#FBF4E1]/60 border-2 ${
-              isCompleted ? 'border-emerald-600/40' : 'border-[#E2D8C3]'
-            } shadow-sm flex items-center justify-between gap-3">
-            
-            <div class="flex items-center gap-3.5 min-w-0">
-              <!-- Número grande de día -->
-              <div class="w-12 h-12 rounded-2xl bg-[#1B263B] text-[#E8C96B] flex flex-col items-center justify-center shrink-0 shadow-sm">
-                <span class="text-[10px] uppercase font-bold tracking-wider leading-none opacity-85">Día</span>
-                <span class="font-display text-xl font-bold leading-tight">${dia.numero}</span>
-              </div>
-
-              <div class="min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-xs font-extrabold uppercase tracking-wider text-[#9E7B1C]">
-                    ${dia.ordinal}
-                  </span>
-                  ${isCompleted ? `<span class="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">✓ Rezado</span>` : ''}
-                </div>
-                <h3 class="font-display font-bold text-lg sm:text-xl text-[#1B263B] leading-snug mt-0.5">
-                  Día ${dia.numero}: ${dia.titulo}
-                </h3>
-              </div>
-            </div>
-
-            <div class="shrink-0 w-9 h-9 rounded-full bg-[#FBF4E1] border border-[#D4AF37]/40 text-[#9E7B1C] flex items-center justify-center font-bold text-lg">
-              →
-            </div>
-          </button>
-        `;
-      }).join('');
+    // =========================================================================
+    // RENDERIZADO DE LA NOVENA Y CONTROLES
+    // =========================================================================
+    function renderDayButtons() {
+      const grid = document.getElementById("daysGrid");
+      grid.innerHTML = novenaDays.map(d => `
+        <button class="day-btn ${d.num === currentDay ? 'active' : ''}" onclick="selectDay(${d.num})">
+          Día ${d.num}
+          <span>${d.label}</span>
+        </button>
+      `).join("");
     }
 
-    // -------------------------------------------------------------------------
-    // 6. NAVEGACIÓN GUIADA PASO A PASO (COMO PASAR PÁGINAS DE UN LIBRITO)
-    // -------------------------------------------------------------------------
-    function goToCover() {
-      document.getElementById('view-prayer').classList.add('hidden');
-      document.getElementById('view-prayer').classList.remove('flex');
-      document.getElementById('prayer-progress-container').classList.add('hidden');
+    function selectDay(num) {
+      currentDay = num;
+      const day = novenaDays.find(d => d.num === num);
+      renderDayButtons();
 
-      const cover = document.getElementById('view-cover');
-      cover.classList.remove('hidden');
-      cover.classList.add('flex');
-      renderDaysGrid();
-      renderCandleState();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById("dayBadge").textContent = `Paso 2 • ${day.label}`;
+      document.getElementById("dayTitle").textContent = day.title;
+      document.getElementById("readingRef").textContent = day.readingRef;
+      document.getElementById("readingText").innerHTML = day.reading.map(p => `<p>${p}</p>`).join("");
+
+      document.getElementById("psalmTitle").textContent = day.psalmTitle;
+      document.getElementById("psalmText").innerHTML =
+        `<p><strong>Respuesta: ${day.psalmResp}</strong></p>` +
+        day.psalmVerses.map(v => `<p>${v}<br><em>— ${day.psalmResp}</em></p>`).join("");
+
+      document.getElementById("meditationText").innerHTML = day.meditation.map(p => `<p>${p}</p>`).join("");
+      document.getElementById("dayPrayer").textContent = day.prayer;
+      document.getElementById("dayPurpose").textContent = day.purpose;
+
+      document.getElementById("prevDayBtn").style.visibility = num === 1 ? "hidden" : "visible";
+      document.getElementById("nextDayBtn").style.visibility = num === 9 ? "hidden" : "visible";
     }
 
-    function startPrayerFlow(dayNum, stepNum = 1) {
-      selectedDay = dayNum;
-      aveMariaCount = 0;
-      localStorage.setItem('novena_mm_day', selectedDay);
-
-      document.getElementById('view-cover').classList.add('hidden');
-      document.getElementById('view-cover').classList.remove('flex');
-
-      const prayerView = document.getElementById('view-prayer');
-      prayerView.classList.remove('hidden');
-      prayerView.classList.add('flex');
-      document.getElementById('prayer-progress-container').classList.remove('hidden');
-
-      goToStep(stepNum);
-    }
-
-    function goToStep(step) {
-      currentStep = step;
-      renderCurrentStep();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function nextStep() {
-      if (currentStep < 5) {
-        goToStep(currentStep + 1);
-      } else {
-        if (!completedDays.includes(selectedDay)) {
-          completedDays.push(selectedDay);
-          localStorage.setItem('novena_mm_completed', JSON.stringify(completedDays));
-        }
-        showToast(`¡Amén! Terminamos el ${NOVENA_DATA.dias[selectedDay - 1].ordinal}.`);
-        goToCover();
+    function changeDay(delta) {
+      const next = currentDay + delta;
+      if (next >= 1 && next <= 9) {
+        selectDay(next);
+        document.getElementById("paso-dia").scrollIntoView({ behavior: "smooth" });
       }
     }
 
-    function prevStep() {
-      if (currentStep > 1) {
-        goToStep(currentStep - 1);
-      } else {
-        goToCover();
-      }
-    }
+    function renderLitanies() {
+      const container = document.getElementById("litaniesContainer");
+      let html = `
+        <div class="litany-row"><span>Señor, ten piedad.</span><span class="litany-resp">Señor, ten piedad.</span></div>
+        <div class="litany-row"><span>Cristo, ten piedad.</span><span class="litany-resp">Cristo, ten piedad.</span></div>
+        <div class="litany-row"><span>Señor, ten piedad.</span><span class="litany-resp">Señor, ten piedad.</span></div>
+        <div class="litany-row"><span>Cristo, óyenos.</span><span class="litany-resp">Cristo, óyenos.</span></div>
+        <div class="litany-row"><span>Cristo, escúchanos.</span><span class="litany-resp">Cristo, escúchanos.</span></div>
+        <div class="litany-row"><span>Dios, Padre celestial,</span><span class="litany-resp">ten piedad de ella.</span></div>
+        <div class="litany-row"><span>Dios Hijo, Redentor del mundo,</span><span class="litany-resp">ten piedad de ella.</span></div>
+        <div class="litany-row"><span>Dios Espíritu Santo,</span><span class="litany-resp">ten piedad de ella.</span></div>
+        <div class="litany-row"><span>Santísima Trinidad, un solo Dios,</span><span class="litany-resp">ten piedad de ella.</span></div>
+      `;
 
-    // Etiquetas claras de roles de lectura para rezar en grupo
-    function roleBadge(type) {
-      if (type === 'todos') {
-        return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F0EC] text-[#1D4E3E] text-xs font-extrabold tracking-wide mb-2.5">📖 Leemos todos</span>`;
-      }
-      if (type === 'guia') {
-        return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8EEF7] text-[#1B263B] text-xs font-extrabold tracking-wide mb-2.5">🗣️ Lee una persona (Guía)</span>`;
-      }
-      return '';
-    }
+      litanyInvocations.forEach(inv => {
+        html += `<div class="litany-row"><span>${inv},</span><span class="litany-resp">ruega por ella.</span></div>`;
+      });
 
-    function renderCurrentStep() {
-      const diaObj = NOVENA_DATA.dias[selectedDay - 1];
-
-      const stepTitles = [
-        "Oraciones iniciales",
-        `${diaObj.ordinal}`,
-        "Oraciones finales",
-        "Gozos por nuestra madre",
-        "Letanías y cierre"
-      ];
-
-      document.getElementById('progress-step-label').textContent = `Paso ${currentStep} de 5: ${stepTitles[currentStep - 1]}`;
-      document.getElementById('progress-day-badge').textContent = `Día ${selectedDay}`;
-      document.getElementById('pill-day-num').textContent = selectedDay;
-      document.getElementById('prayer-progress-bar').style.width = `${currentStep * 20}%`;
-
-      // Estilo de las 5 pestañas superiores
-      for (let i = 1; i <= 5; i++) {
-        const pill = document.getElementById(`step-pill-${i}`);
-        if (i === currentStep) {
-          pill.className = "flex-1 py-2 px-1 rounded-xl text-xs font-extrabold bg-[#1B263B] text-[#E8C96B] shadow-sm transition";
-        } else if (i < currentStep) {
-          pill.className = "flex-1 py-2 px-1 rounded-xl text-xs font-bold bg-[#FBF4E1] text-[#9E7B1C] border border-[#D4AF37]/40 transition";
-        } else {
-          pill.className = "flex-1 py-2 px-1 rounded-xl text-xs font-semibold bg-white/80 text-[#57534E] border border-[#DFD4BE] transition";
-        }
-      }
-
-      // Textos claros de botones inferiores
-      const prevTexts = ["Volver al Inicio", "Paso anterior", "Paso anterior", "Paso anterior", "Paso anterior"];
-      const nextTexts = [
-        `Ir al Día ${selectedDay}`,
-        "Oraciones finales",
-        "Ir a los Gozos",
-        "Ir a las Letanías",
-        "Terminar Día ✓"
-      ];
-      document.getElementById('btn-prev-label').textContent = prevTexts[currentStep - 1];
-      document.getElementById('btn-next-label').textContent = nextTexts[currentStep - 1];
-
-      const container = document.getElementById('prayer-step-content');
-      let html = '';
-
-      // ---------------- PASO 1: ORACIONES PARA TODOS LOS DÍAS ----------------
-      if (currentStep === 1) {
-        const o = NOVENA_DATA.oracionesTodosLosDias;
-        html = `
-          <div class="view-transition space-y-5">
-            <div class="text-center pb-1">
-              <span class="inline-block text-xs uppercase tracking-widest text-[#9E7B1C] font-extrabold bg-[#FBF4E1] px-3 py-1 rounded-full mb-1.5">Paso 1 de 5</span>
-              <h2 class="section-heading font-bold text-[#1B263B]">Oraciones para todos los días</h2>
-              <p class="text-sm text-[#57534E] mt-1">Comenzamos poniendo nuestra oración en manos de Dios.</p>
-            </div>
-
-            <!-- 1. Señal de la Cruz -->
-            <article class="stagger-card bg-white rounded-2xl p-5 border-2 border-[#E2D8C3] shadow-sm" style="animation-delay: 40ms">
-              ${roleBadge('todos')}
-              <h3 class="font-display font-bold text-xl text-[#1B263B] mb-2">1. Señal de la cruz</h3>
-              <p class="prayer-text">${o.senalCruz}</p>
-            </article>
-
-            <!-- 2. Acto de Contrición -->
-            <article class="stagger-card bg-white rounded-2xl p-5 border-2 border-[#E2D8C3] shadow-sm" style="animation-delay: 100ms">
-              ${roleBadge('todos')}
-              <h3 class="font-display font-bold text-xl text-[#1B263B] mb-2">2. Acto de contrición</h3>
-              <p class="prayer-text">${o.actoContricion}</p>
-            </article>
-
-            <!-- 3. Oración Inicial -->
-            <article class="stagger-card bg-gradient-to-br from-white to-[#FBF4E1]/70 rounded-2xl p-5 border-2 border-[#D4AF37]/50 shadow-sm" style="animation-delay: 160ms">
-              ${roleBadge('todos')}
-              <h3 class="font-display font-bold text-xl text-[#1B263B] mb-3">3. Oración inicial</h3>
-              <div class="space-y-4">
-                ${o.oracionInicial.map(p => `<p class="prayer-text">${p}</p>`).join('')}
-              </div>
-            </article>
-          </div>
-        `;
-      }
-
-      // ---------------- PASO 2: LECTURA, SALMO, MEDITACIÓN Y PETICIONES ----------------
-      else if (currentStep === 2) {
-        html = `
-          <div class="view-transition space-y-5">
-            <!-- Encabezado del Día -->
-            <div class="bg-[#1B263B] text-white rounded-2xl p-5 text-center shadow-md border-2 border-[#C59B27]/50">
-              <span class="inline-block text-xs uppercase tracking-[0.2em] text-[#E8C96B] font-extrabold mb-1">${diaObj.ordinal}</span>
-              <h2 class="font-display text-2xl sm:text-3xl font-bold leading-snug">${diaObj.titulo}</h2>
-            </div>
-
-            <!-- Lectura Bíblica -->
-            <article class="stagger-card bg-white rounded-2xl p-5 border-2 border-[#E2D8C3] shadow-sm" style="animation-delay: 40ms">
-              <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
-                ${roleBadge('guia')}
-                <span class="text-xs font-extrabold text-[#1B263B] bg-[#FBF4E1] px-3 py-1 rounded-full border border-[#D4AF37]/40">${diaObj.lecturaCita}</span>
-              </div>
-              <h3 class="font-display font-bold text-xl text-[#1B263B] mb-3">Lectura bíblica</h3>
-              <div class="space-y-3.5">
-                ${diaObj.lecturaTexto.map(p => `<p class="prayer-text">${p}</p>`).join('')}
-              </div>
-              <div class="mt-4 pt-3 border-t border-[#EAE2D3]">
-                <p class="prayer-text font-semibold text-[#1B263B]">Palabra de Dios.</p>
-                <div class="mt-2 p-3.5 rounded-xl bg-[#FBF4E1] border-l-4 border-[#C59B27]">
-                  <span class="block text-xs font-extrabold uppercase tracking-wider text-[#9E7B1C] mb-0.5">🙏 Respondemos todos:</span>
-                  <p class="prayer-response font-bold text-[#1B263B]">Te alabamos, Señor.</p>
-                </div>
-              </div>
-            </article>
-
-            <!-- Salmo Responsorial -->
-            <article class="stagger-card bg-white rounded-2xl p-5 border-2 border-[#E2D8C3] shadow-sm" style="animation-delay: 100ms">
-              ${roleBadge('guia')}
-              <h3 class="font-display font-bold text-xl text-[#1B263B] mb-3">${diaObj.salmoTitulo}</h3>
-              
-              <div class="p-3.5 rounded-xl bg-[#FBF4E1] border-l-4 border-[#C59B27] mb-4">
-                <span class="block text-xs font-extrabold uppercase tracking-wider text-[#9E7B1C] mb-0.5">🙏 Respondemos todos:</span>
-                <p class="prayer-response font-bold text-[#1B263B]">${diaObj.salmoRespuesta}</p>
-              </div>
-
-              <div class="space-y-5">
-                ${diaObj.salmoEstrofas.map(estrofa => `
-                  <div class="space-y-2">
-                    <p class="prayer-text whitespace-pre-line">${estrofa}</p>
-                    <div class="p-3 rounded-xl bg-[#FBF4E1]/85 border-l-4 border-[#C59B27]">
-                      <span class="text-xs font-extrabold uppercase text-[#9E7B1C]">🙏 Todos: </span>
-                      <span class="prayer-response font-bold text-[#1B263B]">${diaObj.salmoRespuesta}</span>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            </article>
-
-            <!-- Meditación -->
-            <article class="stagger-card bg-white rounded-2xl p-5 border-2 border-[#E2D8C3] shadow-sm" style="animation-delay: 150ms">
-              ${roleBadge('guia')}
-              <h3 class="font-display font-bold text-xl text-[#1B263B] mb-3">Meditación</h3>
-              <div class="space-y-4">
-                ${diaObj.meditacion.map(p => `<p class="prayer-text">${p}</p>`).join('')}
-              </div>
-            </article>
-
-            <!-- Oración del Día -->
-            <article class="stagger-card bg-gradient-to-br from-white to-[#FBF4E1]/80 rounded-2xl p-5 border-2 border-[#D4AF37]/50 shadow-sm" style="animation-delay: 200ms">
-              ${roleBadge('todos')}
-              <h3 class="font-display font-bold text-xl text-[#1B263B] mb-2">Oración del día</h3>
-              <p class="prayer-text font-medium">${diaObj.oracionDia}</p>
-            </article>
-
-            <!-- Peticiones -->
-            <article class="stagger-card bg-white rounded-2xl p-5 border-2 border-[#E2D8C3] shadow-sm" style="animation-delay: 250ms">
-              ${roleBadge('guia')}
-              <h3 class="font-display font-bold text-xl text-[#1B263B] mb-3">Peticiones</h3>
-              <div class="space-y-4">
-                ${NOVENA_DATA.peticionesComunes.map(pet => `
-                  <div class="pb-3 border-b border-[#EFE8DA] last:border-0 last:pb-0">
-                    <p class="prayer-text mb-2">${pet}</p>
-                    <div class="p-3 rounded-xl bg-[#FBF4E1] border-l-4 border-[#C59B27]">
-                      <span class="text-xs font-extrabold uppercase text-[#9E7B1C]">🙏 Respondemos todos: </span>
-                      <span class="prayer-response font-bold text-[#1B263B]">Escúchanos, Señor.</span>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            </article>
-
-            <!-- Propósito del Día -->
-            <article class="stagger-card bg-[#1B263B] text-white rounded-2xl p-5 border-2 border-[#E8C96B]/50 shadow-md" style="animation-delay: 300ms">
-              <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-[#E8C96B] mb-1.5">💛 Propósito para hoy</span>
-              <p class="prayer-text text-amber-50">${diaObj.proposito}</p>
-            </article>
-          </div>
-        `;
-      }
-
-      // ---------------- PASO 3: ORACIONES FINALES ----------------
-      else if (currentStep === 3) {
-        html = `
-          <div class="view-transition space-y-5">
-            <div class="text-center pb-1">
-              <span class="inline-block text-xs uppercase tracking-widest text-[#9E7B1C] font-extrabold bg-[#FBF4E1] px-3 py-1 rounded-full mb-1.5">Paso 3 de 5</span>
-              <h2 class="section-heading font-bold text-[#1B263B]">Oraciones finales</h2>
-            </div>
-
-            <!-- Padre Nuestro -->
-            <article class="stagger-card bg-white rounded-2xl p-5 border-2 border-[#E2D8C3] shadow-sm" style="animation-delay: 40ms">
-              ${roleBadge('todos')}
-              <h3 class="font-display font-bold text-xl text-[#1B263B] mb-2">Padre Nuestro</h3>
-              <p class="prayer-text mb-3">
-                Padre nuestro, que estás en el cielo, santificado sea tu nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo.
-              </p>
-              <div class="p-3.5 rounded-xl bg-[#FBF4E1] border-l-4 border-[#C59B27]">
-                <span class="block text-xs font-extrabold uppercase text-[#9E7B1C] mb-0.5">🙏 Respondemos todos:</span>
-                <p class="prayer-response font-bold text-[#1B263B]">
-                  Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.
-                </p>
-              </div>
-            </article>
-
-            <!-- Ave María (tres veces) con botones grandes para llevar la cuenta -->
-            <article class="stagger-card bg-white rounded-2xl p-5 border-2 border-[#E2D8C3] shadow-sm" style="animation-delay: 100ms">
-              ${roleBadge('todos')}
-              <h3 class="font-display font-bold text-xl text-[#1B263B] mb-2">Ave María (tres veces)</h3>
-              
-              <!-- Ayuda visual táctil para contar las 3 Avemarías -->
-              <div class="mb-4 p-3 rounded-xl bg-[#F3ECE0] border border-[#DFD4BE] flex items-center justify-between flex-wrap gap-2">
-                <span class="text-xs sm:text-sm font-bold text-[#1B263B]">Toca para llevar la cuenta:</span>
-                <div class="flex items-center gap-2">
-                  ${[1, 2, 3].map(num => `
-                    <button onclick="toggleAveMaria(${num})"
-                      class="btn-tactile w-10 h-10 rounded-xl text-base font-extrabold transition flex items-center justify-center ${
-                        aveMariaCount >= num
-                          ? 'bg-[#C59B27] text-white shadow-md'
-                          : 'bg-white text-[#1B263B] border-2 border-[#C59B27]/50'
-                      }">
-                      ${num}
-                    </button>
-                  `).join('')}
-                </div>
-              </div>
-
-              <p class="prayer-text mb-3">
-                Dios te salve, María, llena eres de gracia; el Señor es contigo; bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.
-              </p>
-              <div class="p-3.5 rounded-xl bg-[#FBF4E1] border-l-4 border-[#C59B27]">
-                <span class="block text-xs font-extrabold uppercase text-[#9E7B1C] mb-0.5">🙏 Respondemos todos:</span>
-                <p class="prayer-response font-bold text-[#1B263B]">
-                  Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.
-                </p>
-              </div>
-            </article>
-
-            <!-- Gloria -->
-            <article class="stagger-card bg-white rounded-2xl p-5 border-2 border-[#E2D8C3] shadow-sm" style="animation-delay: 160ms">
-              ${roleBadge('todos')}
-              <h3 class="font-display font-bold text-xl text-[#1B263B] mb-2">Gloria</h3>
-              <p class="prayer-text mb-3">
-                Gloria al Padre, y al Hijo, y al Espíritu Santo.
-              </p>
-              <div class="p-3.5 rounded-xl bg-[#FBF4E1] border-l-4 border-[#C59B27]">
-                <span class="block text-xs font-extrabold uppercase text-[#9E7B1C] mb-0.5">🙏 Respondemos todos:</span>
-                <p class="prayer-response font-bold text-[#1B263B]">
-                  Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.
-                </p>
-              </div>
-            </article>
-
-            <!-- Por el eterno descanso -->
-            <article class="stagger-card bg-[#1B263B] text-white rounded-2xl p-5 border-2 border-[#C59B27]/50 shadow-md" style="animation-delay: 220ms">
-              <h3 class="font-display font-bold text-xl text-[#E8C96B] mb-3">Por el eterno descanso</h3>
-              <div class="space-y-4">
-                ${[1, 2, 3].map(() => `
-                  <div class="pb-3 border-b border-white/15">
-                    <p class="prayer-text text-white mb-1.5">🗣️ Guía: Dale, Señor, el descanso eterno.</p>
-                    <div class="p-2.5 rounded-xl bg-white/10 border-l-4 border-[#E8C96B]">
-                      <p class="prayer-response font-bold text-[#F5DC8E]">🙏 Todos: Y brille para ella la luz perpetua.</p>
-                    </div>
-                  </div>
-                `).join('')}
-                <div class="pt-1 space-y-2">
-                  <p class="prayer-text text-white">🗣️ Guía: Que descanse en paz.</p>
-                  <p class="prayer-response font-bold text-[#F5DC8E] mb-3">🙏 Todos: Amén.</p>
-                  <p class="prayer-text text-white">🗣️ Guía: Que su alma, y las almas de todos los fieles difuntos, por la misericordia de Dios, descansen en paz.</p>
-                  <p class="prayer-response font-bold text-[#F5DC8E]">🙏 Todos: Amén.</p>
-                </div>
-              </div>
-            </article>
-          </div>
-        `;
-      }
-
-      // ---------------- PASO 4: GOZOS POR NUESTRA MADRE ----------------
-      else if (currentStep === 4) {
-        const g = NOVENA_DATA.gozos;
-        html = `
-          <div class="view-transition space-y-5">
-            <div class="text-center pb-1">
-              <span class="inline-block text-xs uppercase tracking-widest text-[#9E7B1C] font-extrabold bg-[#FBF4E1] px-3 py-1 rounded-full mb-1.5">Paso 4 de 5</span>
-              <h2 class="section-heading font-bold text-[#1B263B]">Gozos por nuestra madre</h2>
-            </div>
-
-            <!-- Coro Destacado -->
-            <div class="bg-[#1B263B] text-white rounded-2xl p-4 text-center border-2 border-[#E8C96B]/60 shadow-md">
-              <span class="block text-xs uppercase tracking-wider text-[#E8C96B] font-extrabold mb-1">🙏 Después de cada estrofa respondemos todos:</span>
-              <p class="font-cormorant italic text-2xl font-bold text-amber-50">
-                «${g.coro}»
-              </p>
-            </div>
-
-            <!-- Estrofas -->
-            <div class="space-y-4">
-              ${g.estrofas.map((estrofa, idx) => `
-                <article class="stagger-card bg-white rounded-2xl p-5 border-2 border-[#E2D8C3] shadow-sm" style="animation-delay: ${idx * 60}ms">
-                  <div class="flex items-center justify-between mb-2">
-                    ${roleBadge('guia')}
-                    <span class="text-xs font-extrabold text-[#9E7B1C]">Estrofa ${idx + 1} de 5</span>
-                  </div>
-                  <p class="prayer-text whitespace-pre-line mb-3">${estrofa}</p>
-                  <div class="p-3.5 rounded-xl bg-[#FBF4E1] border-l-4 border-[#C59B27]">
-                    <span class="block text-xs font-extrabold uppercase text-[#9E7B1C] mb-0.5">🙏 Respondemos todos:</span>
-                    <p class="prayer-response font-bold text-[#1B263B]">${g.coro}</p>
-                  </div>
-                </article>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      }
-
-      // ---------------- PASO 5: LETANÍAS, LA SALVE Y ORACIÓN FINAL ----------------
-      else if (currentStep === 5) {
-        const l = NOVENA_DATA.letanias;
-        html = `
-          <div class="view-transition space-y-5">
-            <div class="text-center pb-1">
-              <span class="inline-block text-xs uppercase tracking-widest text-[#9E7B1C] font-extrabold bg-[#FBF4E1] px-3 py-1 rounded-full mb-1.5">Paso 5 de 5 · Cierre</span>
-              <h2 class="section-heading font-bold text-[#1B263B]">Letanías de la Santísima Virgen</h2>
-            </div>
-
-            <!-- Invocaciones iniciales -->
-            <article class="stagger-card bg-white rounded-2xl p-5 border-2 border-[#E2D8C3] shadow-sm space-y-3" style="animation-delay: 40ms">
-              ${l.inicio.map(item => `
-                <div class="pb-2.5 border-b border-[#EFE8DA] last:border-0 last:pb-0">
-                  <p class="prayer-text">🗣️ ${item.inv}</p>
-                  <p class="prayer-response font-bold text-[#9E7B1C]">🙏 ${item.resp}</p>
-                </div>
-              `).join('')}
-            </article>
-
-            <!-- Invocaciones a la Virgen -->
-            <article class="stagger-card bg-white rounded-2xl p-5 border-2 border-[#E2D8C3] shadow-sm" style="animation-delay: 90ms">
-              <div class="p-3.5 rounded-xl bg-[#FBF4E1] border-2 border-[#C59B27]/50 text-center mb-4">
-                <span class="block text-xs font-extrabold uppercase tracking-wider text-[#9E7B1C]">🙏 A cada invocación respondemos todos:</span>
-                <p class="font-serif font-bold text-xl text-[#1B263B] mt-0.5">«Ruega por ella.»</p>
-              </div>
-
-              <div class="divide-y divide-[#EFE8DA]">
-                ${l.invocacionesMaria.map(inv => `
-                  <div class="py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                    <span class="prayer-text font-medium">${inv},</span>
-                    <span class="prayer-response font-bold text-[#9E7B1C]">ruega por ella.</span>
-                  </div>
-                `).join('')}
-              </div>
-            </article>
-
-            <!-- Cordero de Dios -->
-            <article class="stagger-card bg-white rounded-2xl p-5 border-2 border-[#E2D8C3] shadow-sm space-y-3" style="animation-delay: 140ms">
-              ${l.cordero.map(c => `
-                <div class="pb-2.5 border-b border-[#EFE8DA] last:border-0 last:pb-0">
-                  <p class="prayer-text">🗣️ ${c.inv}</p>
-                  <p class="prayer-response font-bold text-[#9E7B1C]">🙏 Respuesta: ${c.resp}</p>
-                </div>
-              `).join('')}
-            </article>
-
-            <!-- La Salve -->
-            <article class="stagger-card bg-gradient-to-br from-white to-[#FBF4E1]/80 rounded-2xl p-5 border-2 border-[#D4AF37]/50 shadow-sm" style="animation-delay: 190ms">
-              ${roleBadge('todos')}
-              <h3 class="font-display font-bold text-xl text-[#1B263B] mb-2">La Salve</h3>
-              <p class="prayer-text mb-4">${l.laSalve}</p>
-              <div class="pt-3 border-t border-[#E2D8C3] space-y-2">
-                <p class="prayer-text font-semibold">🗣️ ${l.salveVersiculo}</p>
-                <div class="p-3 rounded-xl bg-[#FBF4E1] border-l-4 border-[#C59B27]">
-                  <p class="prayer-response font-bold text-[#1B263B]">🙏 Respuesta: ${l.salveRespuesta}</p>
-                </div>
-              </div>
-            </article>
-
-            <!-- Oración Final -->
-            <article class="stagger-card bg-white rounded-2xl p-5 border-2 border-[#C59B27] shadow-md" style="animation-delay: 240ms">
-              ${roleBadge('todos')}
-              <h3 class="font-display font-bold text-2xl text-[#1B263B] mb-3">Oración final</h3>
-              <div class="space-y-4">
-                ${l.oracionFinal.map(p => `<p class="prayer-text">${p}</p>`).join('')}
-              </div>
-            </article>
-
-            <!-- Cierre Conmemorativo -->
-            <div class="stagger-card bg-[#1B263B] text-white rounded-2xl p-6 text-center shadow-xl border-2 border-[#E8C96B]/50" style="animation-delay: 290ms">
-              <div class="text-[#E8C96B] text-2xl mb-2">✝</div>
-              <p class="font-cormorant italic text-2xl text-amber-50 leading-snug">
-                «Dichosos los muertos que mueren en el Señor.»
-              </p>
-              <p class="text-xs uppercase tracking-[0.2em] text-[#E8C96B] font-extrabold mt-1.5">Apocalipsis 14, 13</p>
-              <div class="w-14 h-px bg-[#E8C96B]/40 mx-auto my-4"></div>
-              <p class="font-display text-lg text-white font-bold">
-                María Maximina,<br/>
-                <span class="text-[#F5DC8E] font-normal italic font-cormorant text-2xl">vivirás siempre en nuestro corazón.</span>
-              </p>
-            </div>
-          </div>
-        `;
-      }
-
+      html += `
+        <div class="litany-row"><span>Cordero de Dios, que quitas el pecado del mundo,</span><span class="litany-resp">perdónala, Señor.</span></div>
+        <div class="litany-row"><span>Cordero de Dios, que quitas el pecado del mundo,</span><span class="litany-resp">escúchala, Señor.</span></div>
+        <div class="litany-row"><span>Cordero de Dios, que quitas el pecado del mundo,</span><span class="litany-resp">ten misericordia de ella.</span></div>
+      `;
       container.innerHTML = html;
     }
 
-    // -------------------------------------------------------------------------
-    // 7. CONTROL DE TAMAÑO DE LETRA (NORMAL / GRANDE / EXTRA) Y CONTADOR
-    // -------------------------------------------------------------------------
-    function setFontSize(multiplier, label) {
-      fontMultiplier = multiplier;
-      localStorage.setItem('novena_mm_font_mult', fontMultiplier.toString());
-      updateFontButtonsUI();
-      showToast(`Tamaño de letra: ${label}`);
+    function changeFont(delta) {
+      fontScale = Math.min(1.45, Math.max(0.85, +(fontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
     }
 
-    function updateFontButtonsUI() {
-      document.documentElement.style.setProperty('--font-multiplier', fontMultiplier);
-
-      const buttons = [
-        { id: 'font-btn-normal', val: 1.0 },
-        { id: 'font-btn-grande', val: 1.18 },
-        { id: 'font-btn-extra', val: 1.36 }
-      ];
-
-      buttons.forEach(b => {
-        const el = document.getElementById(b.id);
-        if (!el) return;
-        const isActive = Math.abs(fontMultiplier - b.val) < 0.05;
-        if (isActive) {
-          el.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#E8C96B] text-[#1B263B] shadow-sm transition";
-        } else {
-          el.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-amber-100/80 hover:bg-white/10 transition";
-        }
-      });
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle("dark-mode");
+      document.getElementById("themeBtn").textContent = isDark ? "☀️ Modo Día" : "🌙 Modo Noche";
     }
 
-    function toggleAveMaria(num) {
-      aveMariaCount = (aveMariaCount === num) ? num - 1 : num;
-      renderCurrentStep();
-      if (aveMariaCount === 3) {
-        showToast("Tres Avemarías rezadas por nuestra abuela.");
+    function createParticles() {
+      const container = document.getElementById("particles");
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement("div");
+        p.className = "particle";
+        const size = Math.random() * 8 + 4;
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.animationDuration = `${Math.random() * 10 + 10}s`;
+        p.style.animationDelay = `${Math.random() * 10}s`;
+        container.appendChild(p);
       }
     }
 
-    let toastTimeout;
-    function showToast(message) {
-      const toast = document.getElementById('celestial-toast');
-      const msgEl = document.getElementById('celestial-toast-msg');
-      if (!toast || !msgEl) return;
-
-      msgEl.textContent = message;
-      toast.classList.remove('opacity-0', 'translate-y-4');
-      toast.classList.add('opacity-100', 'translate-y-0');
-
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', 'translate-y-4');
-      }, 3400);
-    }
-
-    // -------------------------------------------------------------------------
-    // 8. PARTÍCULAS DORADAS FLOTANTES SERENAS
-    // -------------------------------------------------------------------------
-    function initCelestialParticles() {
-      const canvas = document.getElementById('celestial-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-
-      let width = canvas.width = window.innerWidth;
-      let height = canvas.height = window.innerHeight;
-
-      window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      });
-
-      const count = width < 640 ? 22 : 36;
-      const particles = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 2 + 0.8,
-        vy: -(Math.random() * 0.28 + 0.1),
-        vx: (Math.random() - 0.5) * 0.2,
-        alpha: Math.random() * 0.55 + 0.2,
-        phase: Math.random() * Math.PI * 2,
-        speed: Math.random() * 0.015 + 0.006
-      }));
-
-      function draw() {
-        ctx.clearRect(0, 0, width, height);
-        for (const p of particles) {
-          p.y += p.vy;
-          p.x += p.vx + Math.sin(p.phase) * 0.1;
-          p.phase += p.speed;
-
-          if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
-          if (p.x < -10) p.x = width + 10;
-          if (p.x > width + 10) p.x = -10;
-
-          const a = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
-          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
-          grad.addColorStop(0, `rgba(255, 245, 205, ${a})`);
-          grad.addColorStop(0.5, `rgba(212, 175, 55, ${a * 0.6})`);
-          grad.addColorStop(1, 'rgba(212, 175, 55, 0)');
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
-          ctx.fillStyle = grad;
-          ctx.fill();
-        }
-        requestAnimationFrame(draw);
-      }
-
-      draw();
-    }
+    // Inicialización
+    createParticles();
+    renderLitanies();
+    selectDay(1);
+    renderPersonalCount();
+    updateCandleUI();
+    setInterval(updateCandleUI, 60000);
   </script>
 </body>
 </html>
